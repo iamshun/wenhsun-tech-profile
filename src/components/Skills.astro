@@ -1,16 +1,16 @@
 ---
 import SectionHeading from './SectionHeading.astro';
-import { skills } from '../data/profile';
+import { skillsByDomain } from '../data/profile';
 const palette = ['border-sky-300/25 bg-sky-300/10', 'border-violet-300/25 bg-violet-300/10', 'border-emerald-300/25 bg-emerald-300/10', 'border-amber-300/25 bg-amber-300/10', 'border-fuchsia-300/25 bg-fuchsia-300/10'];
 ---
 <section id="skills" class="section-shell section-pad">
   <SectionHeading kicker="Skills Matrix" title="核心不是 tag，而是整合能力" description="把技術矩陣整理成產品開發路線：Mobile core → Cross-platform → Backend/API → Device/Voice integration → AI workflow。" />
   <div class="linear-window overflow-hidden rounded-[32px] border border-white/10 p-4">
     <div class="grid gap-4 lg:grid-cols-5">
-      {skills.map((group, index) => (
+      {skillsByDomain.map((group, index) => (
         <article class={`rounded-[24px] border p-5 ${palette[index]}`}>
           <p class="font-mono text-xs uppercase tracking-[.22em] text-slate-400">Lane {index + 1}</p>
-          <h3 class="mt-3 text-xl font-semibold text-white">{group.group}</h3>
+          <h3 class="mt-3 text-xl font-semibold text-white">{group.label}</h3>
           <div class="mt-5 flex flex-wrap gap-2">{group.items.map((item) => <span class="pill bg-slate-950/40">{item}</span>)}</div>
         </article>
       ))}

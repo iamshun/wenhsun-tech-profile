@@ -1,6 +1,12 @@
 ---
 import SectionHeading from './SectionHeading.astro';
-import { about, helpCards } from '../data/profile';
+import { hero, solveCards } from '../data/profile';
+const about = [
+  hero.paragraph,
+  'iOS 經驗最深，同時可支援 Android、Flutter、API 串接、Bot、自動化、SIP/VoIP 與 BLE 軟硬整合。',
+  '擅長接手舊專案、快速理解既有系統、定位問題、補齊文件，並以務實方式逐步重構與擴充功能。',
+];
+const helpCards = [...solveCards.featured, ...solveCards.compact];
 const colors = ['pill-cyan', 'pill-violet', 'pill-green', 'pill-amber', 'pill-cyan', 'pill-violet'];
 ---
 <section id="about" class="section-shell section-pad">

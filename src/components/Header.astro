@@ -1,6 +1,5 @@
 ---
 import { site } from '../data/site';
-const anchor = (item: string) => `#${item.toLowerCase().replace(/\s+/g, '-')}`;
 ---
 <header class="sticky top-0 z-40 border-b border-white/10 bg-[#060b16]/70 backdrop-blur-2xl">
   <nav class="section-shell flex min-h-16 items-center justify-between gap-4">
@@ -10,7 +9,7 @@ const anchor = (item: string) => `#${item.toLowerCase().replace(/\s+/g, '-')}`;
       <span class="sm:hidden">許文勳</span>
     </a>
     <div class="hidden items-center rounded-full border border-white/10 bg-white/[.035] p-1 lg:flex">
-      {site.nav.map((item) => <a class="nav-link" href={anchor(item)}>{item.replace('AI Assistant', 'AI')}</a>)}
+      {site.nav.map((item) => <a class="nav-link" href={item.href}>{item.label.replace('AI Assistant', 'AI')}</a>)}
     </div>
     <a class="btn-primary px-4 py-2.5" href="#contact">聯絡合作</a>
   </nav>

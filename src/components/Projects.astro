@@ -1,6 +1,7 @@
 ---
 import SectionHeading from './SectionHeading.astro';
-import { projects } from '../data/profile';
+import { projectMap } from '../data/profile';
+const projects = [projectMap.featured, ...projectMap.items];
 const spans = ['md:col-span-2 xl:col-span-2', '', '', 'md:col-span-2', '', '', 'md:col-span-2 xl:col-span-1'];
 ---
 <section id="projects" class="section-shell section-pad">

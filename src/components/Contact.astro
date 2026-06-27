@@ -1,6 +1,6 @@
 ---
 import SectionHeading from './SectionHeading.astro';
-import { contactTypes, remoteOptions, timelineOptions } from '../data/contact';
+import { contactNeeds, cooperationTypes, remoteOptions } from '../data/contact';
 ---
 <section id="contact" class="section-shell section-pad">
   <div class="grid gap-8 lg:grid-cols-[.85fr_1.15fr]">
@@ -15,8 +15,8 @@ import { contactTypes, remoteOptions, timelineOptions } from '../data/contact';
     <form id="contact-form" class="card grid gap-5 md:grid-cols-2">
       <input class="input" name="name" placeholder="姓名 / 公司" required />
       <input class="input" type="email" name="email" placeholder="Email" required />
-      <select class="input" name="need" required><option value="">合作需求</option>{contactTypes.map((item) => <option>{item}</option>)}</select>
-      <select class="input" name="type" required><option value="">合作型態</option>{timelineOptions.map((item) => <option>{item}</option>)}</select>
+      <select class="input" name="need" required><option value="">合作需求</option>{contactNeeds.map((item) => <option>{item}</option>)}</select>
+      <select class="input" name="type" required><option value="">合作型態</option>{cooperationTypes.map((item) => <option>{item}</option>)}</select>
       <select class="input md:col-span-2" name="remote" required><option value="">是否可全遠端</option>{remoteOptions.map((item) => <option>{item}</option>)}</select>
       <textarea class="input md:col-span-2" name="message" rows="6" placeholder="訊息" required></textarea>
       <button class="btn-primary md:col-span-2" type="submit">送出合作需求</button>
