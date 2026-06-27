@@ -1,17 +1,17 @@
 ---
 import { site } from '../data/site';
-import Button from './Button.astro';
+const anchor = (item: string) => `#${item.toLowerCase().replace(/\s+/g, '-')}`;
 ---
-<header class="sticky top-0 z-50 border-b border-slate-800/70 bg-[#060B16]/70 backdrop-blur-xl supports-[backdrop-filter]:bg-[#060B16]/55">
+<header class="sticky top-0 z-40 border-b border-white/10 bg-[#060b16]/70 backdrop-blur-2xl">
   <nav class="section-shell flex min-h-16 items-center justify-between gap-4">
-    <a href="#top" class="group inline-flex flex-col leading-none">
-      <span class="text-sm font-bold tracking-tight text-white sm:text-base">許文勳</span>
-      <span class="mt-1 text-[0.68rem] uppercase tracking-[0.26em] text-slate-400 group-hover:text-sky-300">Wen-Hsun Hsu</span>
+    <a href="#top" class="flex items-center gap-3 font-semibold tracking-tight text-white">
+      <span class="grid h-9 w-9 place-items-center rounded-2xl border border-sky-300/30 bg-sky-300/10 text-sky-100">H</span>
+      <span class="hidden sm:inline">{site.name}</span>
+      <span class="sm:hidden">許文勳</span>
     </a>
-    <div class="hidden items-center gap-5 lg:flex">
-      {site.nav.map((item) => <a class="nav-link" href={item.href}>{item.label}</a>)}
+    <div class="hidden items-center rounded-full border border-white/10 bg-white/[.035] p-1 lg:flex">
+      {site.nav.map((item) => <a class="nav-link" href={anchor(item)}>{item.replace('AI Assistant', 'AI')}</a>)}
     </div>
-    <Button href="#contact" class="hidden sm:inline-flex">聯絡合作</Button>
-    <a href="#contact" class="sm:hidden rounded-full border border-sky-300/30 px-3 py-2 text-xs font-bold text-sky-100">Contact</a>
+    <a class="btn-primary px-4 py-2.5" href="#contact">聯絡合作</a>
   </nav>
 </header>

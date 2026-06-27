@@ -1,0 +1,20 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { projects } from '../data/profile';
+const spans = ['md:col-span-2 xl:col-span-2', '', '', 'md:col-span-2', '', '', 'md:col-span-2 xl:col-span-1'];
+---
+<section id="projects" class="section-shell section-pad">
+  <SectionHeading kicker="Projects" title="專案地圖：從 App 到設備與服務整合" description="不揭露公司機密，用專案類型呈現實際能解決的問題。" />
+  <div class="grid auto-rows-fr gap-5 md:grid-cols-2 xl:grid-cols-3">
+    {projects.map((project, index) => (
+      <article class={`card min-h-[210px] ${spans[index] ?? ''}`}>
+        <div class="mb-8 flex items-center justify-between">
+          <span class={`pill ${index % 4 === 0 ? 'pill-cyan' : index % 4 === 1 ? 'pill-violet' : index % 4 === 2 ? 'pill-green' : 'pill-amber'}`}>PROJECT TYPE</span>
+          <span class="font-mono text-xs text-slate-500">#{String(index + 1).padStart(2, '0')}</span>
+        </div>
+        <h3 class="text-2xl font-semibold tracking-[-0.03em] text-white">{project.title}</h3>
+        <p class="mt-4 max-w-2xl leading-7 text-slate-300">{project.body}</p>
+      </article>
+    ))}
+  </div>
+</section>

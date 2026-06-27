@@ -1,0 +1,60 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { assistantQuestions, mockReplies } from '../data/chat';
+---
+<section id="ai-assistant" class="section-shell section-pad">
+  <div class="linear-window relative overflow-hidden rounded-[36px] border border-white/10 p-6 lg:p-10">
+    <div class="absolute right-0 top-0 h-80 w-80 rounded-full bg-violet-500/20 blur-3xl"></div>
+    <div class="absolute bottom-0 left-0 h-72 w-72 rounded-full bg-sky-400/20 blur-3xl"></div>
+    <div class="relative grid gap-8 lg:grid-cols-[.9fr_1.1fr]">
+      <div>
+        <SectionHeading align="left" kicker="AI Assistant" title="問我的 AI 助手" description="你可以先詢問技術經驗、合作模式、適合職缺、專案類型與可支援工作內容。助手只會根據公開履歷資料回答，若有合作需求，會引導你與本人聯絡。" />
+        <div class="flex flex-wrap gap-2">
+          {assistantQuestions.map((q, index) => <button class={`chat-question pill cursor-pointer transition hover:-translate-y-0.5 ${index % 3 === 0 ? 'pill-cyan' : index % 3 === 1 ? 'pill-violet' : 'pill-green'}`} data-question={q} data-reply={mockReplies[q]}>{q}</button>)}
+        </div>
+      </div>
+      <div class="rounded-[28px] border border-white/10 bg-slate-950/70 p-3 shadow-2xl shadow-black/30">
+        <div class="flex items-center justify-between border-b border-white/10 px-4 py-3">
+          <div class="flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full bg-red-400"></span><span class="h-2.5 w-2.5 rounded-full bg-amber-300"></span><span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span></div>
+          <span class="font-mono text-xs text-slate-500">/api/chat ready</span>
+        </div>
+        <div id="chat-log" class="min-h-[360px] space-y-4 p-4 pb-24">
+          <div class="max-w-[88%] rounded-3xl rounded-tl-md border border-white/10 bg-white/[.06] p-4 text-sm leading-7 text-slate-200">你好，我是許文勳的履歷助手。你可以問我他的技術經驗、合作方式，或把職缺貼給我評估適合度。</div>
+        </div>
+        <form id="chat-form" class="flex gap-3 border-t border-white/10 p-4">
+          <input id="chat-input" class="input" placeholder="貼上職缺或輸入想問的問題…" />
+          <button class="btn-primary shrink-0" type="submit">送出</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <a href="#ai-assistant" aria-label="問 AI 助手" class="fixed bottom-5 right-5 z-30 grid h-14 w-14 place-items-center rounded-full border border-sky-200/40 bg-sky-300 font-bold text-slate-950 shadow-2xl shadow-sky-500/30 transition hover:-translate-y-1">AI</a>
+</section>
+<script>
+  const log = document.querySelector('#chat-log');
+  const form = document.querySelector('#chat-form');
+  const input = document.querySelector<HTMLInputElement>('#chat-input');
+  const addBubble = (text: string, side = 'bot') => {
+    if (!log) return;
+    const bubble = document.createElement('div');
+    bubble.className = side === 'user'
+      ? 'ml-auto max-w-[88%] rounded-3xl rounded-tr-md bg-sky-300 p-4 text-sm leading-7 text-slate-950'
+      : 'max-w-[88%] rounded-3xl rounded-tl-md border border-white/10 bg-white/[.06] p-4 text-sm leading-7 text-slate-200';
+    bubble.textContent = text;
+    log.appendChild(bubble);
+  };
+  document.querySelectorAll<HTMLButtonElement>('.chat-question').forEach((button) => {
+    button.addEventListener('click', () => {
+      addBubble(button.dataset.question || '', 'user');
+      addBubble(button.dataset.reply || '這題正式版會由 /api/chat 依公開履歷資料回答。');
+    });
+  });
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const value = input?.value?.trim();
+    if (!value) return;
+    addBubble(value, 'user');
+    addBubble('收到。正式版會連接 /api/chat，只根據公開履歷資料回答，若適合合作會引導聯絡本人。');
+    if (input) input.value = '';
+  });
+</script>

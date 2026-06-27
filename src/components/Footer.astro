@@ -1,9 +1,11 @@
 ---
 import { footerEasterEgg, site } from '../data/site';
 ---
-<footer class="border-t border-slate-800/80 py-10">
-  <div class="section-shell grid gap-4 text-sm leading-7 text-slate-400 md:grid-cols-[1fr_auto] md:items-center">
-    <p>{footerEasterEgg}</p>
-    <p class="font-mono text-xs text-slate-500">© {new Date().getFullYear()} {site.name}</p>
+<footer class="border-t border-white/10 py-10">
+  <div class="section-shell">
+    <div class="card-static text-center">
+      <p class="mx-auto max-w-4xl text-sm leading-7 text-slate-300">{footerEasterEgg}</p>
+      <p class="mt-5 font-mono text-xs text-slate-500">© {new Date().getFullYear()} {site.name}. Astro + TypeScript + Tailwind CSS.</p>
+    </div>
   </div>
 </footer>

@@ -1,10 +1,8 @@
 ---
-const { eyebrow, kicker, title, description, align = 'center' } = Astro.props;
-const label = eyebrow ?? kicker;
-const alignClass = align === 'left' ? 'text-left mx-0' : 'text-center mx-auto';
+const { kicker, title, description, align = 'center' } = Astro.props;
 ---
-<div class={`mb-10 max-w-3xl ${alignClass}`}>
-  {label && <p class="section-kicker">{label}</p>}
+<div class={`${align === 'left' ? 'mb-10 max-w-2xl text-left' : 'mx-auto mb-12 max-w-3xl text-center'}`}>
+  <p class="section-kicker">{kicker}</p>
   <h2 class="section-title">{title}</h2>
-  {description && <p class="mt-4 text-base leading-8 text-slate-300 sm:text-lg">{description}</p>}
+  {description && <p class="mt-5 text-lg leading-8 text-slate-300">{description}</p>}
 </div>

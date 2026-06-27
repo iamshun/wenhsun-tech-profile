@@ -1,69 +1,54 @@
 ---
-import { hero } from '../data/profile';
-import Badge from './Badge.astro';
-import Button from './Button.astro';
+const rows = [
+  ['Since', '2010'],
+  ['Focus', 'iOS / Mobile / Flutter'],
+  ['Remote', '6+ years'],
+  ['Strength', 'Legacy + Integration'],
+  ['Workflow', 'AI-assisted'],
+];
+const focus = ['iOS legacy rescue', 'Flutter delivery', 'API / Bot integration', 'SIP / VoIP', 'BLE devices'];
 ---
-<section id="top" class="hero-stage relative overflow-hidden">
-  <div class="hero-grid absolute inset-0" aria-hidden="true"></div>
-  <div class="section-shell relative grid min-h-[calc(100vh-4rem)] items-center gap-10 py-16 lg:grid-cols-[1.02fr_.98fr] lg:py-24">
-    <div class="relative z-10 max-w-3xl animate-fadeUp">
-      <Badge tone="success" class="mb-7">{hero.status}</Badge>
-      <p class="mb-5 font-mono text-xs uppercase tracking-[0.42em] text-slate-500">Legacy rescue · Mobile depth · Integration</p>
-      <h1 class="hero-title text-white">
-        <span class="block">許文勳</span>
-        <span class="block text-gradient">Wen-Hsun Hsu</span>
-      </h1>
-      <p class="mt-5 text-2xl font-semibold tracking-tight text-slate-100 sm:text-3xl">{hero.role}</p>
-      <p class="mt-7 max-w-2xl text-lg leading-9 text-slate-300">{hero.paragraph}</p>
-      <div class="mt-9 flex flex-wrap gap-3">
-        <Button href="#skills">查看技術經驗</Button>
-        <Button href="#ai-assistant" variant="secondary">問 AI 助手</Button>
-        <Button href="#contact" variant="ghost">聯絡合作</Button>
+<section id="top" class="section-shell grid min-h-[calc(100vh-4rem)] items-center gap-12 pb-20 pt-14 lg:grid-cols-[1fr_.94fr] lg:pb-28 lg:pt-20">
+  <div class="relative">
+    <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-300/25 bg-emerald-300/10 px-4 py-2 text-sm text-emerald-100 shadow-lg shadow-emerald-500/10">
+      <span class="h-2 w-2 rounded-full bg-emerald-300 shadow-[0_0_18px_rgba(52,211,153,.9)]"></span>
+      Available for Remote / Part-time / Consulting
+    </div>
+    <h1 class="gradient-text max-w-4xl text-6xl font-semibold tracking-[-0.075em] sm:text-7xl lg:text-8xl">許文勳</h1>
+    <p class="mt-4 text-2xl font-medium tracking-[-0.03em] text-slate-100 sm:text-3xl">Remote Mobile & Integration Engineer</p>
+    <p class="mt-6 max-w-2xl text-lg leading-8 text-slate-300">自 2010 年起專注於 iOS、Android、Flutter 與系統整合。擅長舊專案維護、API 串接、SIP/VoIP、BLE 軟硬整合與 AI 輔助開發流程。</p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a class="btn-primary" href="#skills">查看技術經驗</a>
+      <a class="btn-secondary" href="#ai-assistant">問 AI 助手</a>
+      <a class="btn-secondary" href="#contact">聯絡合作</a>
+    </div>
+    <div class="mt-10 grid gap-3 sm:grid-cols-3">
+      <div class="card-static border-sky-300/20 bg-sky-300/10 p-4"><p class="font-mono text-xs text-sky-200">MOBILE CORE</p><p class="mt-2 text-2xl font-semibold text-white">14+ yrs</p></div>
+      <div class="card-static border-violet-300/20 bg-violet-300/10 p-4"><p class="font-mono text-xs text-violet-200">REMOTE READY</p><p class="mt-2 text-2xl font-semibold text-white">6+ yrs</p></div>
+      <div class="card-static border-emerald-300/20 bg-emerald-300/10 p-4"><p class="font-mono text-xs text-emerald-200">BEST FIT</p><p class="mt-2 text-2xl font-semibold text-white">Legacy</p></div>
+    </div>
+  </div>
+
+  <aside class="linear-window relative overflow-hidden rounded-[32px] border border-white/10 p-3">
+    <div class="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-sky-400/20 blur-3xl"></div>
+    <div class="absolute -bottom-20 -left-20 h-64 w-64 rounded-full bg-violet-500/20 blur-3xl"></div>
+    <div class="relative rounded-[24px] border border-white/10 bg-slate-950/55">
+      <div class="flex items-center justify-between border-b border-white/10 px-5 py-4">
+        <div class="flex items-center gap-2"><span class="h-3 w-3 rounded-full bg-red-400"></span><span class="h-3 w-3 rounded-full bg-amber-300"></span><span class="h-3 w-3 rounded-full bg-emerald-400"></span></div>
+        <span class="font-mono text-xs text-slate-400">Wen-Hsun Hsu / Profile</span>
       </div>
-      <div class="mt-10 grid max-w-2xl gap-3 sm:grid-cols-2">
-        {hero.primaryTags.map((tag, index) => (
-          <div class="hero-proof">
-            <span class="font-mono text-[0.68rem] text-sky-300">0{index + 1}</span>
-            <span>{tag}</span>
+      <div class="grid gap-3 p-5">
+        {rows.map(([label, value], index) => (
+          <div class={`rounded-2xl border p-4 ${index === 3 ? 'border-sky-300/30 bg-sky-300/10' : 'border-white/10 bg-white/[.035]'}`}>
+            <p class="font-mono text-xs uppercase tracking-[.22em] text-slate-500">{label}</p>
+            <p class="mt-1 text-lg font-semibold text-white">{value}</p>
           </div>
         ))}
       </div>
+      <div class="border-t border-white/10 p-5">
+        <p class="mb-3 font-mono text-xs uppercase tracking-[.22em] text-slate-500">Integration lanes</p>
+        <div class="flex flex-wrap gap-2">{focus.map((item, i) => <span class={`pill ${i % 4 === 0 ? 'pill-cyan' : i % 4 === 1 ? 'pill-violet' : i % 4 === 2 ? 'pill-green' : 'pill-amber'}`}>{item}</span>)}</div>
+      </div>
     </div>
-
-    <aside class="brand-orbit relative mx-auto w-full max-w-[520px] lg:ml-auto" aria-label="Wen-Hsun Hsu profile visual">
-      <div class="orbit-glow" aria-hidden="true"></div>
-      <div class="orbit-card">
-        <div class="flex items-start justify-between gap-5">
-          <div>
-            <p class="font-mono text-xs uppercase tracking-[0.28em] text-sky-300">Wen-Hsun Hsu / Profile</p>
-            <h2 class="mt-4 text-3xl font-black tracking-tight text-white">Mobile systems engineer</h2>
-          </div>
-          <div class="monogram">H</div>
-        </div>
-        <div class="mt-8 grid gap-3">
-          {hero.profile.map(([key, value]) => (
-            <div class="profile-row">
-              <span>{key}</span>
-              <strong>{value}</strong>
-            </div>
-          ))}
-        </div>
-      </div>
-      <div class="orbit-panel orbit-panel-a">
-        <span class="dot bg-sky-300"></span>
-        <strong>iOS-first</strong>
-        <small>Objective-C / Swift</small>
-      </div>
-      <div class="orbit-panel orbit-panel-b">
-        <span class="dot bg-violet-300"></span>
-        <strong>Integration</strong>
-        <small>API · Bot · BLE · VoIP</small>
-      </div>
-      <div class="orbit-panel orbit-panel-c">
-        <span class="dot bg-emerald-300"></span>
-        <strong>Remote 6+ yrs</strong>
-        <small>async delivery</small>
-      </div>
-    </aside>
-  </div>
+  </aside>
 </section>

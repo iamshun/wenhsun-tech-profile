@@ -1,0 +1,35 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { contactTypes, remoteOptions, timelineOptions } from '../data/contact';
+---
+<section id="contact" class="section-shell section-pad">
+  <div class="grid gap-8 lg:grid-cols-[.85fr_1.15fr]">
+    <div>
+      <SectionHeading align="left" kicker="Contact" title="聊聊遠端合作或階段性支援" description="目前開放全遠端、兼職、顧問式或階段性合作。若你需要 App 開發、Flutter 跨平台、API 串接、舊專案維護、Bot、自動化工具或系統整合支援，歡迎聯絡。" />
+      <div class="card-static border-emerald-300/20 bg-emerald-300/10">
+        <p class="font-mono text-xs uppercase tracking-[.22em] text-emerald-200">Best for</p>
+        <p class="mt-3 text-2xl font-semibold text-white">Remote / Consulting / Project-based</p>
+        <p class="mt-3 leading-7 text-slate-300">適合需要快速盤點、接手、穩定化、補功能與跨系統串接的團隊。</p>
+      </div>
+    </div>
+    <form id="contact-form" class="card grid gap-5 md:grid-cols-2">
+      <input class="input" name="name" placeholder="姓名 / 公司" required />
+      <input class="input" type="email" name="email" placeholder="Email" required />
+      <select class="input" name="need" required><option value="">合作需求</option>{contactTypes.map((item) => <option>{item}</option>)}</select>
+      <select class="input" name="type" required><option value="">合作型態</option>{timelineOptions.map((item) => <option>{item}</option>)}</select>
+      <select class="input md:col-span-2" name="remote" required><option value="">是否可全遠端</option>{remoteOptions.map((item) => <option>{item}</option>)}</select>
+      <textarea class="input md:col-span-2" name="message" rows="6" placeholder="訊息" required></textarea>
+      <button class="btn-primary md:col-span-2" type="submit">送出合作需求</button>
+      <p id="contact-success" class="hidden md:col-span-2 rounded-2xl border border-emerald-300/25 bg-emerald-300/10 p-4 text-emerald-100">已收到，謝謝。我會盡快回覆。</p>
+    </form>
+  </div>
+</section>
+<script>
+  const contactForm = document.querySelector('#contact-form');
+  const success = document.querySelector('#contact-success');
+  contactForm?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    success?.classList.remove('hidden');
+    contactForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+</script>

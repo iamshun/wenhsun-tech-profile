@@ -1,0 +1,26 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { workflow, remote } from '../data/profile';
+---
+<section id="workflow" class="section-shell section-pad">
+  <SectionHeading kicker="Workflow" title="像產品團隊一樣協作，不是只交程式碼" />
+  <div class="grid gap-5 lg:grid-cols-4">
+    {workflow.map((item, index) => (
+      <article class="card">
+        <div class="mb-6 grid h-12 w-12 place-items-center rounded-2xl border border-sky-300/25 bg-sky-300/10 font-mono text-sky-100">0{index + 1}</div>
+        <h3 class="text-lg font-semibold text-white">{item.title}</h3>
+        <p class="mt-3 text-sm leading-7 text-slate-300">{item.body}</p>
+      </article>
+    ))}
+  </div>
+</section>
+<section id="remote" class="section-shell section-pad">
+  <div class="linear-window overflow-hidden rounded-[32px] border border-white/10 p-6 lg:p-10">
+    <div class="grid gap-10 lg:grid-cols-[.82fr_1.18fr]">
+      <div><p class="section-kicker">Remote Work</p><h2 class="section-title">成熟的全遠端協作節奏</h2><p class="mt-5 leading-8 text-slate-300">適合遠端兼職、顧問式、階段性支援，也適合舊專案 rescue / stabilization。</p></div>
+      <div class="grid gap-4">
+        {remote.map((item, index) => <div class="card-static flex gap-4"><span class={`mt-1 h-3 w-3 shrink-0 rounded-full ${index === 0 ? 'bg-sky-300' : index === 1 ? 'bg-violet-300' : 'bg-emerald-300'}`}></span><span class="text-lg leading-8 text-slate-200">{item}</span></div>)}
+      </div>
+    </div>
+  </div>
+</section>
