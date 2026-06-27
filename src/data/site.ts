@@ -1,13 +1,19 @@
 export const site = {
   name: '許文勳 Wen-Hsun Hsu',
-  title: '許文勳｜Remote Mobile & Full-stack Integration Engineer',
-  englishTitle: 'Remote Mobile & Full-stack Integration Engineer',
-  description: '從 iOS 4 到 Flutter，從 SIP/VoIP 到 BLE，專注於 App、API、舊系統維護與跨平台整合。',
+  title: '許文勳｜Remote Mobile & Integration Engineer',
+  englishTitle: 'Remote Mobile & Integration Engineer',
+  description: '自 2010 年起專注於 iOS、Android、Flutter、舊專案維護、API 串接、SIP/VoIP、BLE 與 AI-assisted engineering workflow。',
   url: 'https://wenhsun-tech-profile.pages.dev',
   locale: 'zh_TW',
-  nav: ['About', 'Skills', 'Projects', 'Workflow', 'Remote', 'AI Assistant', 'Contact'],
-  cta: ['查看技術經驗', '問 AI 助手', '聯絡合作'],
-  tags: ['iOS', 'Objective-C', 'Swift', 'Android', 'Kotlin', 'Flutter', 'Dart', 'Python', 'Node.js', 'API', 'SIP/VoIP', 'BLE', 'AI-assisted', 'Remote 6+ years'],
+  nav: [
+    { label: 'About', href: '#about' },
+    { label: 'Skills', href: '#skills' },
+    { label: 'Projects', href: '#projects' },
+    { label: 'Workflow', href: '#workflow' },
+    { label: 'Remote', href: '#remote' },
+    { label: 'AI Assistant', href: '#ai-assistant' },
+    { label: 'Contact', href: '#contact' },
+  ],
 } as const;
 
-export const footerEasterEgg = '以上內容大致整理了許文勳的開發經歷。若您對這位長期與 iOS、Android、Flutter、API、Bot、SIP/VoIP、BLE 以及各種舊專案和平共處的工程師有興趣，歡迎聯絡本人，或先詢問旁邊那位 AI 助手。';
+export const footerEasterEgg = '以 Mobile-first 的技術深度為核心，延伸到 API、Bot、SIP/VoIP、BLE 與 AI-assisted workflow；適合遠端、兼職、顧問式或階段性合作。';

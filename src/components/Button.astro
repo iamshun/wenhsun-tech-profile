@@ -1,0 +1,5 @@
+---
+const { href = '#', variant = 'primary', class: className = '', ...attrs } = Astro.props;
+const styles = variant === 'primary' ? 'btn btn-primary' : variant === 'ghost' ? 'btn btn-ghost' : 'btn btn-secondary';
+---
+<a href={href} class={`${styles} ${className}`} {...attrs}><slot /></a>

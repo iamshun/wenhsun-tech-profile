@@ -1,13 +1,17 @@
 ---
 import { site } from '../data/site';
-const anchor = (item: string) => `#${item.toLowerCase().replace(/\s+/g, '-')}`;
+import Button from './Button.astro';
 ---
-<header class="sticky top-0 z-40 border-b border-white/10 bg-ink/75 backdrop-blur-xl">
+<header class="sticky top-0 z-50 border-b border-slate-800/70 bg-[#060B16]/70 backdrop-blur-xl supports-[backdrop-filter]:bg-[#060B16]/55">
   <nav class="section-shell flex min-h-16 items-center justify-between gap-4">
-    <a href="#top" class="text-base font-bold tracking-tight text-white sm:text-lg">{site.name}</a>
+    <a href="#top" class="group inline-flex flex-col leading-none">
+      <span class="text-sm font-bold tracking-tight text-white sm:text-base">許文勳</span>
+      <span class="mt-1 text-[0.68rem] uppercase tracking-[0.26em] text-slate-400 group-hover:text-sky-300">Wen-Hsun Hsu</span>
+    </a>
     <div class="hidden items-center gap-5 lg:flex">
-      {site.nav.map((item) => <a class="nav-link" href={anchor(item)}>{item}</a>)}
+      {site.nav.map((item) => <a class="nav-link" href={item.href}>{item.label}</a>)}
     </div>
-    <a class="btn-primary hidden sm:inline-flex" href="#contact">聯絡合作</a>
+    <Button href="#contact" class="hidden sm:inline-flex">聯絡合作</Button>
+    <a href="#contact" class="sm:hidden rounded-full border border-sky-300/30 px-3 py-2 text-xs font-bold text-sky-100">Contact</a>
   </nav>
 </header>

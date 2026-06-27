@@ -1,0 +1,10 @@
+---
+import Badge from './Badge.astro';
+const { title, body, tags = [], compact = false } = Astro.props;
+---
+<article class={`${compact ? 'premium-card p-5' : 'premium-card p-6 sm:p-7'} group`}>
+  <div class="mb-5 h-px w-16 bg-gradient-to-r from-sky-300 to-violet-300 transition group-hover:w-24"></div>
+  <h3 class={`${compact ? 'text-lg' : 'text-xl sm:text-2xl'} font-bold tracking-tight text-white`}>{title}</h3>
+  <p class="mt-3 text-sm leading-7 text-slate-300 sm:text-base">{body}</p>
+  {tags?.length > 0 && <div class="mt-5 flex flex-wrap gap-2">{tags.map((tag: string) => <Badge tone="primary">{tag}</Badge>)}</div>}
+</article>

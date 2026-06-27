@@ -1,0 +1,35 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import Badge from './Badge.astro';
+import { contactTypes, remoteOptions, timelineOptions } from '../data/contact';
+import { contactHighlights } from '../data/profile';
+---
+<section id="contact" class="section-shell py-20">
+  <div class="grid gap-8 lg:grid-cols-[.82fr_1.18fr] lg:items-start">
+    <div>
+      <SectionHeading align="left" eyebrow="Contact" title="聊聊遠端合作或階段性支援" description="如果你有舊 App 需要維護、跨平台產品要推進，或需要 API / Bot / BLE / VoIP 整合，可以先留下需求。" />
+      <div class="flex flex-wrap gap-2">{contactHighlights.map((item) => <Badge tone="success">{item}</Badge>)}</div>
+    </div>
+    <form id="contact-form" class="premium-card grid gap-4 p-5 sm:grid-cols-2 sm:p-7">
+      <label class="sr-only" for="name">姓名 / 公司</label>
+      <input id="name" class="input" name="name" placeholder="姓名 / 公司" required />
+      <label class="sr-only" for="email">Email</label>
+      <input id="email" class="input" type="email" name="email" placeholder="Email" required />
+      <select class="input" name="type" required><option value="">合作類型</option>{contactTypes.map((item) => <option>{item}</option>)}</select>
+      <select class="input" name="remote" required><option value="">遠端合作方式</option>{remoteOptions.map((item) => <option>{item}</option>)}</select>
+      <select class="input" name="timeline"><option value="">預計合作時間</option>{timelineOptions.map((item) => <option>{item}</option>)}</select>
+      <input class="input" name="budget" placeholder="預算 / 時數範圍（可選）" />
+      <textarea class="input sm:col-span-2" name="message" rows="6" placeholder="簡述目前狀況、技術棧、遇到的問題，或希望支援的範圍" required></textarea>
+      <button class="btn btn-primary sm:col-span-2" type="submit">送出合作需求</button>
+      <p id="contact-success" class="hidden rounded-2xl border border-emerald-300/20 bg-emerald-300/10 p-4 text-sm leading-6 text-emerald-100 sm:col-span-2">已收到，謝謝！正式版會安全送出合作需求；目前可先透過 Email 或既有聯絡方式接續討論。</p>
+    </form>
+  </div>
+</section>
+<script>
+  const contactForm = document.querySelector('#contact-form');
+  const success = document.querySelector('#contact-success');
+  contactForm?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    success?.classList.remove('hidden');
+  });
+</script>

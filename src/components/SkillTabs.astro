@@ -1,0 +1,38 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import Badge from './Badge.astro';
+import { skillsByDomain } from '../data/profile';
+---
+<section id="skills" class="section-shell py-20">
+  <SectionHeading eyebrow="Skills by Domain" title="以行動端為核心的技術能力" description="把最重要的能力放在前面：iOS / Mobile 深度、跨平台交付、API 與系統整合。" />
+  <div class="premium-card overflow-hidden p-0">
+    <div class="flex gap-2 overflow-x-auto border-b border-slate-800 p-3" role="tablist" aria-label="Skills domains">
+      {skillsByDomain.map((group, index) => <button class={`skill-tab ${index === 0 ? 'is-active' : ''}`} type="button" role="tab" aria-selected={index === 0 ? 'true' : 'false'} data-target={group.id}>{group.label}</button>)}
+    </div>
+    <div class="p-6 sm:p-8">
+      {skillsByDomain.map((group, index) => (
+        <div class={`skill-panel ${index === 0 ? '' : 'hidden'}`} data-panel={group.id}>
+          <p class="font-mono text-sm uppercase tracking-[0.24em] text-sky-300">{group.label}</p>
+          <div class="mt-6 flex flex-wrap gap-2.5">
+            {group.items.map((item) => <Badge tone={group.id === 'workflow' ? 'violet' : 'primary'}>{item}</Badge>)}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('.skill-tab');
+  const panels = document.querySelectorAll<HTMLElement>('.skill-panel');
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.target;
+      tabs.forEach((item) => {
+        const active = item === tab;
+        item.classList.toggle('is-active', active);
+        item.setAttribute('aria-selected', String(active));
+      });
+      panels.forEach((panel) => panel.classList.toggle('hidden', panel.dataset.panel !== target));
+    });
+  });
+</script>
