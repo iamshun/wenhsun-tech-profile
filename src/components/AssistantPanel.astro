@@ -3,34 +3,41 @@ import SectionHeading from './SectionHeading.astro';
 import Badge from './Badge.astro';
 import { assistantQuestions, mockReplies } from '../data/chat';
 ---
-<section id="ai-assistant" class="section-shell py-20">
-  <div class="premium-card overflow-hidden p-0">
-    <div class="grid gap-0 lg:grid-cols-[.92fr_1.08fr]">
-      <div class="border-b border-slate-800 p-7 sm:p-10 lg:border-b-0 lg:border-r">
-        <SectionHeading align="left" eyebrow="AI Assistant" title="讓訪客先問，再決定要不要聊。" description="把個人技術品牌頁變成互動入口：訪客可以快速理解強項、合作方式與適合的專案類型。" />
+<section id="ai-assistant" class="section-shell section-y">
+  <div class="premium-card assistant-shell overflow-hidden p-0">
+    <div class="grid gap-0 lg:grid-cols-[.9fr_1.1fr]">
+      <div class="border-b border-slate-500/15 p-6 sm:p-8 lg:border-b-0 lg:border-r">
+        <SectionHeading
+          align="left"
+          eyebrow="AI Assistant"
+          title="問我的 AI 助手"
+          description="你可以先詢問我的技術經驗、合作模式、適合職缺、專案類型與可支援工作內容。助手只會根據公開履歷資料回答，若有合作需求，會引導你與本人聯絡。"
+        />
         <div class="mt-7 grid gap-3">
-          {assistantQuestions.slice(0, 6).map((q) => <button class="assistant-question text-left" type="button" data-question={q} data-reply={mockReplies[q]}>{q}</button>)}
+          {assistantQuestions.map((q) => <button class="assistant-question text-left" type="button" data-question={q} data-reply={mockReplies[q]}>{q}</button>)}
         </div>
         <div class="mt-7 flex flex-wrap gap-2">
           <Badge tone="success">Public profile only</Badge>
-          <Badge tone="violet">Human-reviewed</Badge>
-          <Badge tone="primary">Future /api/chat ready</Badge>
+          <Badge tone="violet">/api/chat ready</Badge>
+          <Badge tone="primary">Token stays server-side</Badge>
         </div>
       </div>
-      <div class="relative min-h-[520px] bg-slate-950/35 p-5 sm:p-7">
-        <div class="mb-5 flex items-center justify-between rounded-2xl border border-slate-800 bg-[#060B16]/80 px-4 py-3">
-          <div>
-            <p class="font-mono text-xs uppercase tracking-[0.24em] text-sky-300">Wen-Hsun AI</p>
-            <p class="mt-1 text-sm text-slate-400">Portfolio guide · technical fit assistant</p>
+      <div class="chat-window relative min-h-[540px] p-4 sm:p-6">
+        <div class="mb-5 flex items-center justify-between rounded-3xl border border-slate-500/15 bg-[#060B16]/80 px-4 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,.04)]">
+          <div class="flex items-center gap-3">
+            <div class="grid h-10 w-10 place-items-center rounded-2xl border border-sky-300/25 bg-sky-300/10 font-mono text-sm font-bold text-sky-100">AI</div>
+            <div>
+              <p class="font-mono text-xs uppercase tracking-[0.24em] text-sky-300">Wen-Hsun AI</p>
+              <p class="mt-1 text-sm text-slate-400">Portfolio guide · technical fit assistant</p>
+            </div>
           </div>
           <span class="h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_18px_rgba(52,211,153,.75)]"></span>
         </div>
         <div id="chat-log" class="space-y-4 pb-24">
-          <div class="chat-bubble bot">你好，我可以協助快速整理許文勳的技術強項、遠端合作方式，以及你的需求是否適合先聊。</div>
-          <div class="chat-bubble bot subtle">例如：舊 iOS 專案需要救火、Flutter MVP、API/Bot 串接、SIP/VoIP 或 BLE 整合，都可以先問我。</div>
+          <div class="chat-bubble bot">你好，我是許文勳的履歷助手。你可以問我他的技術經驗、合作方式，或把職缺貼給我評估適合度。</div>
         </div>
-        <form id="chat-form" class="absolute inset-x-5 bottom-5 flex gap-3 sm:inset-x-7 sm:bottom-7">
-          <input id="chat-input" class="input" placeholder="輸入想問的合作或技術問題…" />
+        <form id="chat-form" class="absolute inset-x-4 bottom-4 flex gap-3 sm:inset-x-6 sm:bottom-6">
+          <input id="chat-input" class="input" placeholder="輸入問題或貼上職缺摘要…" />
           <button class="btn btn-primary shrink-0" type="submit">詢問</button>
         </form>
       </div>
@@ -52,7 +59,7 @@ import { assistantQuestions, mockReplies } from '../data/chat';
   document.querySelectorAll<HTMLButtonElement>('.assistant-question').forEach((button) => {
     button.addEventListener('click', () => {
       addBubble(button.dataset.question || '', 'user');
-      addBubble(button.dataset.reply || '可以。正式版會連接 /api/chat，以公開履歷資料回答。');
+      addBubble(button.dataset.reply || '可以。正式版會連接 /api/chat，並只根據公開履歷資料回答。');
     });
   });
   form?.addEventListener('submit', (event) => {
@@ -60,7 +67,7 @@ import { assistantQuestions, mockReplies } from '../data/chat';
     const value = input?.value?.trim();
     if (!value) return;
     addBubble(value, 'user');
-    addBubble('這個問題適合用合作需求來評估。正式版會由 /api/chat 回答；目前建議直接在 Contact 留下專案背景、現況與希望支援的範圍。');
+    addBubble('目前這裡先以 mock 方式呈現正式產品 UI。正式版會透過 /api/chat 回答，API token 只會放在伺服端環境變數，不會暴露在前端。若是合作需求，建議留下專案背景與希望支援的範圍。');
     if (input) input.value = '';
   });
 </script>

@@ -16,4 +16,4 @@ export const site = {
   ],
 } as const;
 
-export const footerEasterEgg = '以 Mobile-first 的技術深度為核心，延伸到 API、Bot、SIP/VoIP、BLE 與 AI-assisted workflow；適合遠端、兼職、顧問式或階段性合作。';
+export const footerEasterEgg = '以上內容大致整理了許文勳的開發經歷。若您對這位長期與 iOS、Android、Flutter、API、Bot、SIP/VoIP、BLE 以及各種舊專案和平共處的工程師有興趣，歡迎聯絡本人，或先詢問旁邊那位 AI 助手。';

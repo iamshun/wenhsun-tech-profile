@@ -3,7 +3,7 @@ import SectionHeading from './SectionHeading.astro';
 import FeatureCard from './FeatureCard.astro';
 import { solveCards } from '../data/profile';
 ---
-<section id="what-i-solve" class="section-shell py-20">
+<section id="what-i-solve" class="section-shell section-y">
   <SectionHeading eyebrow="What I Solve" title="我能協助解決的問題" description="不是把所有技術平均攤開，而是聚焦在 Mobile 深度、舊系統救援與跨系統整合。" />
   <div class="grid gap-5 lg:grid-cols-3">
     {solveCards.featured.map((card) => <FeatureCard {...card} />)}
