@@ -2,13 +2,21 @@
 import SectionHeading from './SectionHeading.astro';
 import FeatureCard from './FeatureCard.astro';
 import { solveCards } from '../data/profile';
+const [legacy, cross, integration] = solveCards.featured;
 ---
 <section id="what-i-solve" class="section-shell section-y">
-  <SectionHeading eyebrow="What I Solve" title="我能協助解決的問題" description="不是把所有技術平均攤開，而是聚焦在 Mobile 深度、舊系統救援與跨系統整合。" />
-  <div class="grid gap-5 lg:grid-cols-3">
-    {solveCards.featured.map((card) => <FeatureCard {...card} />)}
-  </div>
-  <div class="mt-5 grid gap-5 md:grid-cols-3">
+  <SectionHeading eyebrow="What I Solve" title="不是把技術攤開，而是把問題解掉" description="主軸很明確：Mobile 深度、舊系統救援、跨系統整合。需要能讀懂歷史包袱、穩住產品、再往下一版推進的合作，很適合。" />
+  <div class="bento-grid">
+    <article class="premium-card bento-hero p-7 sm:p-8 lg:col-span-2">
+      <p class="font-mono text-xs uppercase tracking-[0.32em] text-sky-300">Primary strength</p>
+      <h3 class="mt-4 text-3xl font-black tracking-tight text-white sm:text-4xl">{legacy.title}</h3>
+      <p class="mt-5 max-w-2xl text-lg leading-9 text-slate-300">{legacy.body}</p>
+      <div class="mt-8 grid gap-3 sm:grid-cols-3">
+        {legacy.tags.slice(0, 3).map((tag) => <div class="mini-stat"><span>{tag}</span><small>maintenance ready</small></div>)}
+      </div>
+    </article>
+    <FeatureCard {...cross} />
+    <FeatureCard {...integration} />
     {solveCards.compact.map((card) => <FeatureCard {...card} compact />)}
   </div>
 </section>

@@ -3,43 +3,66 @@ import { hero } from '../data/profile';
 import Badge from './Badge.astro';
 import Button from './Button.astro';
 ---
-<section id="top" class="relative overflow-hidden">
-  <div class="hero-grid absolute inset-0 opacity-40" aria-hidden="true"></div>
-  <div class="section-shell relative grid min-h-[calc(100vh-4rem)] items-center gap-12 py-16 lg:grid-cols-[1.02fr_.98fr] lg:py-24">
-    <div class="animate-fadeUp">
-      <Badge tone="success" class="mb-6">{hero.status}</Badge>
-      <h1 class="text-6xl font-black tracking-[-0.08em] text-white sm:text-7xl lg:text-8xl">{hero.name}</h1>
-      <p class="mt-4 text-2xl font-semibold tracking-tight text-sky-100 sm:text-3xl">{hero.role}</p>
-      <p class="mt-6 max-w-2xl text-lg leading-9 text-slate-300">{hero.paragraph}</p>
-      <div class="mt-8 flex flex-wrap gap-3">
+<section id="top" class="hero-stage relative overflow-hidden">
+  <div class="hero-grid absolute inset-0" aria-hidden="true"></div>
+  <div class="section-shell relative grid min-h-[calc(100vh-4rem)] items-center gap-10 py-16 lg:grid-cols-[1.02fr_.98fr] lg:py-24">
+    <div class="relative z-10 max-w-3xl animate-fadeUp">
+      <Badge tone="success" class="mb-7">{hero.status}</Badge>
+      <p class="mb-5 font-mono text-xs uppercase tracking-[0.42em] text-slate-500">Legacy rescue · Mobile depth · Integration</p>
+      <h1 class="hero-title text-white">
+        <span class="block">許文勳</span>
+        <span class="block text-gradient">Wen-Hsun Hsu</span>
+      </h1>
+      <p class="mt-5 text-2xl font-semibold tracking-tight text-slate-100 sm:text-3xl">{hero.role}</p>
+      <p class="mt-7 max-w-2xl text-lg leading-9 text-slate-300">{hero.paragraph}</p>
+      <div class="mt-9 flex flex-wrap gap-3">
         <Button href="#skills">查看技術經驗</Button>
         <Button href="#ai-assistant" variant="secondary">問 AI 助手</Button>
         <Button href="#contact" variant="ghost">聯絡合作</Button>
       </div>
-      <div class="mt-9 flex flex-wrap gap-2">
-        {hero.primaryTags.map((tag, index) => <Badge tone={index === 1 ? 'violet' : index === 3 ? 'success' : 'primary'}>{tag}</Badge>)}
+      <div class="mt-10 grid max-w-2xl gap-3 sm:grid-cols-2">
+        {hero.primaryTags.map((tag, index) => (
+          <div class="hero-proof">
+            <span class="font-mono text-[0.68rem] text-sky-300">0{index + 1}</span>
+            <span>{tag}</span>
+          </div>
+        ))}
       </div>
     </div>
 
-    <aside class="profile-console animate-float">
-      <div class="flex items-center justify-between border-b border-slate-700/70 px-5 py-4">
-        <div class="flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full bg-rose-400"></span><span class="h-2.5 w-2.5 rounded-full bg-amber-300"></span><span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span></div>
-        <span class="font-mono text-xs text-slate-400">Wen-Hsun Hsu / Profile</span>
-      </div>
-      <div class="p-6 sm:p-8">
-        <div class="mb-7 rounded-2xl border border-sky-300/20 bg-sky-300/[0.06] p-5">
-          <p class="font-mono text-xs uppercase tracking-[0.28em] text-sky-200">Core Strength</p>
-          <p class="mt-3 text-2xl font-bold tracking-tight text-white">Legacy + Integration</p>
-          <p class="mt-2 text-sm leading-6 text-slate-400">mobile depth, system thinking, remote delivery</p>
+    <aside class="brand-orbit relative mx-auto w-full max-w-[520px] lg:ml-auto" aria-label="Wen-Hsun Hsu profile visual">
+      <div class="orbit-glow" aria-hidden="true"></div>
+      <div class="orbit-card">
+        <div class="flex items-start justify-between gap-5">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-[0.28em] text-sky-300">Wen-Hsun Hsu / Profile</p>
+            <h2 class="mt-4 text-3xl font-black tracking-tight text-white">Mobile systems engineer</h2>
+          </div>
+          <div class="monogram">H</div>
         </div>
-        <dl class="space-y-3">
+        <div class="mt-8 grid gap-3">
           {hero.profile.map(([key, value]) => (
-            <div class="grid grid-cols-[7.5rem_1fr] gap-3 rounded-2xl border border-slate-800 bg-slate-950/35 px-4 py-3">
-              <dt class="font-mono text-xs uppercase tracking-[0.2em] text-slate-500">{key}</dt>
-              <dd class="font-mono text-sm text-slate-100">{value}</dd>
+            <div class="profile-row">
+              <span>{key}</span>
+              <strong>{value}</strong>
             </div>
           ))}
-        </dl>
+        </div>
+      </div>
+      <div class="orbit-panel orbit-panel-a">
+        <span class="dot bg-sky-300"></span>
+        <strong>iOS-first</strong>
+        <small>Objective-C / Swift</small>
+      </div>
+      <div class="orbit-panel orbit-panel-b">
+        <span class="dot bg-violet-300"></span>
+        <strong>Integration</strong>
+        <small>API · Bot · BLE · VoIP</small>
+      </div>
+      <div class="orbit-panel orbit-panel-c">
+        <span class="dot bg-emerald-300"></span>
+        <strong>Remote 6+ yrs</strong>
+        <small>async delivery</small>
       </div>
     </aside>
   </div>
