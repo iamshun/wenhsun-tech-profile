@@ -1,0 +1,9 @@
+---
+import { footerEasterEgg, site } from '../data/site';
+---
+<footer class="border-t border-white/10 py-10">
+  <div class="section-shell text-center text-sm leading-7 text-slate-400">
+    <p>{footerEasterEgg}</p>
+    <p class="mt-4">© {new Date().getFullYear()} {site.name}. Built with Astro, TypeScript and Tailwind CSS.</p>
+  </div>
+</footer>

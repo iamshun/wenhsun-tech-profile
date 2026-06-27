@@ -1,0 +1,34 @@
+---
+import { site } from '../data/site';
+const profileSnippet = `const engineer = {
+  name: 'Wen-Hsun Hsu',
+  role: 'Remote Mobile & Full-stack Integration Engineer',
+  since: 2010,
+  strongest: ['iOS', 'Legacy systems', 'Integration'],
+  canHelp: ['Flutter', 'API', 'Bots', 'SIP/VoIP', 'BLE'],
+  remote: '6+ years',
+  collaboration: ['part-time', 'consulting', 'project-based']
+};`;
+---
+<section id="top" class="section-shell grid min-h-[calc(100vh-4rem)] items-center gap-12 py-16 lg:grid-cols-[1.08fr_.92fr] lg:py-24">
+  <div class="animate-fadeUp">
+    <p class="section-kicker">Remote · Mobile · Integration</p>
+    <h1 class="max-w-4xl text-4xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl">{site.title}</h1>
+    <p class="mt-6 max-w-2xl text-lg leading-8 text-slate-300">{site.description}</p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a class="btn-primary" href="#skills">查看技術經驗</a>
+      <a class="btn-secondary" href="#ai-assistant">問 AI 助手</a>
+      <a class="btn-secondary" href="#contact">聯絡合作</a>
+    </div>
+    <div class="mt-8 flex flex-wrap gap-2">
+      {site.tags.map((tag) => <span class="pill">{tag}</span>)}
+    </div>
+  </div>
+  <aside class="card animate-float overflow-hidden">
+    <div class="mb-5 flex items-center gap-2 border-b border-white/10 pb-4">
+      <span class="h-3 w-3 rounded-full bg-red-400"></span><span class="h-3 w-3 rounded-full bg-amber-300"></span><span class="h-3 w-3 rounded-full bg-emerald-400"></span>
+      <span class="ml-3 font-mono text-xs text-slate-400">profile.ts</span>
+    </div>
+    <pre class="whitespace-pre-wrap font-mono text-sm leading-7 text-slate-200"><code>{profileSnippet}</code></pre>
+  </aside>
+</section>

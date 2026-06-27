@@ -1,0 +1,13 @@
+---
+import { site } from '../data/site';
+const anchor = (item: string) => `#${item.toLowerCase().replace(/\s+/g, '-')}`;
+---
+<header class="sticky top-0 z-40 border-b border-white/10 bg-ink/75 backdrop-blur-xl">
+  <nav class="section-shell flex min-h-16 items-center justify-between gap-4">
+    <a href="#top" class="text-base font-bold tracking-tight text-white sm:text-lg">{site.name}</a>
+    <div class="hidden items-center gap-5 lg:flex">
+      {site.nav.map((item) => <a class="nav-link" href={anchor(item)}>{item}</a>)}
+    </div>
+    <a class="btn-primary hidden sm:inline-flex" href="#contact">聯絡合作</a>
+  </nav>
+</header>
