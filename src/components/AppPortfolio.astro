@@ -45,7 +45,7 @@ import { contactNeeds, cooperationTypes, remoteOptions } from '../data/contact';
     </header>
 
     <main id="top" class="workspace">
-      <section id="overview" class="hero-app panel-span-8">
+      <section id="overview" class="hero-app section-card accent-hero panel-span-8">
         <div class="hero-copy">
           <p class="status-pill"><span class="live-dot"></span>{hero.status}</p>
           <h1>許文勳</h1>
@@ -70,14 +70,14 @@ import { contactNeeds, cooperationTypes, remoteOptions } from '../data/contact';
 
       <section class="snapshot-grid panel-span-4" aria-label="Experience snapshot">
         {experienceSnapshot.map((item) => (
-          <article class="metric-tile">
+          <article class={`metric-tile tone-${experienceSnapshot.indexOf(item)}`}>
             <strong>{item.metric}</strong>
             <span>{item.label}</span>
           </article>
         ))}
       </section>
 
-      <section id="capabilities" class="app-panel panel-span-7">
+      <section id="capabilities" class="app-panel section-card accent-cyan panel-span-7">
         <div class="panel-head">
           <span>Primary Work</span>
           <h2>我能協助解決的問題</h2>
@@ -96,7 +96,7 @@ import { contactNeeds, cooperationTypes, remoteOptions } from '../data/contact';
         </div>
       </section>
 
-      <section class="app-panel panel-span-5">
+      <section class="app-panel section-card accent-violet panel-span-5">
         <div class="panel-head row-head">
           <div><span>Skills</span><h2>Domains</h2></div>
           <small>structured, not dumped</small>
@@ -113,7 +113,7 @@ import { contactNeeds, cooperationTypes, remoteOptions } from '../data/contact';
         </div>
       </section>
 
-      <section id="projects" class="app-panel panel-span-6 feature-project">
+      <section id="projects" class="app-panel section-card accent-emerald panel-span-6 feature-project">
         <div class="panel-head">
           <span>Featured Experience</span>
           <h2>{projectMap.featured.title}</h2>
@@ -122,10 +122,14 @@ import { contactNeeds, cooperationTypes, remoteOptions } from '../data/contact';
         <div class="compact-tags strong">{projectMap.featured.tags.map((tag) => <span>{tag}</span>)}</div>
       </section>
 
-      <section class="app-panel panel-span-6">
+      <section class="app-panel section-card accent-amber panel-span-6">
+        <div class="panel-head compact-head">
+          <span>Project Cards</span>
+          <h2>其他實務場景</h2>
+        </div>
         <div class="project-list">
           {projectMap.items.map((project) => (
-            <article>
+            <article class="project-card">
               <h3>{project.title}</h3>
               <p>{project.body}</p>
               <div class="compact-tags">{project.tags.map((tag) => <span>{tag}</span>)}</div>
@@ -134,7 +138,7 @@ import { contactNeeds, cooperationTypes, remoteOptions } from '../data/contact';
         </div>
       </section>
 
-      <section id="workflow" class="app-panel panel-span-7">
+      <section id="workflow" class="app-panel section-card accent-violet panel-span-7">
         <div class="panel-head">
           <span>Workflow</span>
           <h2>{aiWorkflow.title}</h2>
@@ -142,8 +146,8 @@ import { contactNeeds, cooperationTypes, remoteOptions } from '../data/contact';
         <p class="panel-copy">{aiWorkflow.description}</p>
         <div class="workflow-timeline">
           {aiWorkflow.steps.map((step, index) => (
-            <article>
-              <span>{String(index + 1).padStart(2, '0')}</span>
+            <article class="step-card">
+              <span class="step-number">{String(index + 1).padStart(2, '0')}</span>
               <strong>{step.title}</strong>
               <p>{step.body}</p>
             </article>
@@ -151,17 +155,17 @@ import { contactNeeds, cooperationTypes, remoteOptions } from '../data/contact';
         </div>
       </section>
 
-      <section class="app-panel panel-span-5">
+      <section class="app-panel section-card accent-cyan panel-span-5">
         <div class="panel-head">
           <span>Remote</span>
           <h2>Remote-first for 6+ years.</h2>
         </div>
         <div class="remote-list">
-          {remoteCards.map((card) => <article><strong>{card.title}</strong><p>{card.body}</p></article>)}
+          {remoteCards.map((card) => <article class="remote-card"><span class="remote-icon">✓</span><strong>{card.title}</strong><p>{card.body}</p></article>)}
         </div>
       </section>
 
-      <section id="ai-assistant" class="app-panel ai-panel panel-span-6">
+      <section id="ai-assistant" class="app-panel section-card accent-violet ai-panel panel-span-6">
         <div class="panel-head">
           <span>AI Assistant</span>
           <h2>問我的 AI 助手</h2>
@@ -172,7 +176,7 @@ import { contactNeeds, cooperationTypes, remoteOptions } from '../data/contact';
         </div>
       </section>
 
-      <section class="app-panel chat-product panel-span-6">
+      <section class="app-panel section-card accent-cyan chat-product panel-span-6">
         <div class="chat-header"><strong>Wen-Hsun AI</strong><span>public profile only</span></div>
         <div id="chat-log" class="chat-feed">
           <div class="chat-message bot">你好，我是許文勳的履歷助手。你可以問我他的技術經驗、合作方式，或把職缺貼給我評估適合度。</div>
@@ -183,7 +187,7 @@ import { contactNeeds, cooperationTypes, remoteOptions } from '../data/contact';
         </form>
       </section>
 
-      <section id="contact" class="app-panel contact-panel panel-span-12">
+      <section id="contact" class="app-panel section-card accent-emerald contact-panel panel-span-12">
         <div class="contact-copy">
           <div class="panel-head">
             <span>Contact</span>
