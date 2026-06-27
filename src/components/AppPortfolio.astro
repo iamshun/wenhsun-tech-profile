@@ -2,215 +2,155 @@
 import { hero, experienceSnapshot, solveCards, skillsByDomain, projectMap, aiWorkflow, remoteCards, contactHighlights } from '../data/profile';
 import { assistantQuestions, mockReplies } from '../data/chat';
 import { contactNeeds, cooperationTypes, remoteOptions } from '../data/contact';
-
 ---
-<div class="app-shell">
-  <aside class="app-sidebar" aria-label="Profile navigation">
-    <a href="#top" class="identity-card">
-      <span class="avatar-mark">H</span>
-      <span>
-        <strong>許文勳</strong>
-        <small>Wen-Hsun Hsu</small>
-      </span>
-    </a>
-
-    <nav class="side-nav">
-      <a href="#overview" class="active">Overview</a>
+<div class="linear-page">
+  <header class="linear-nav">
+    <a href="#top" class="brand-lockup"><span class="brand-mark">H</span><span>許文勳</span></a>
+    <nav>
       <a href="#capabilities">Capabilities</a>
       <a href="#projects">Projects</a>
       <a href="#workflow">Workflow</a>
       <a href="#ai-assistant">AI Assistant</a>
       <a href="#contact">Contact</a>
     </nav>
+    <a href="#contact" class="nav-cta">聯絡合作</a>
+  </header>
 
-    <div class="sidebar-status">
-      <span class="live-dot"></span>
-      <div>
-        <strong>Available</strong>
-        <small>Remote / Part-time / Consulting</small>
+  <main id="top">
+    <section class="linear-hero">
+      <div class="hero-status"><span></span>{hero.status}</div>
+      <h1>許文勳<br /><em>Remote Mobile & Integration Engineer</em></h1>
+      <p>{hero.paragraph}</p>
+      <div class="hero-actions">
+        <a href="#capabilities" class="button primary">查看技術經驗</a>
+        <a href="#ai-assistant" class="button secondary">問 AI 助手</a>
       </div>
-    </div>
-  </aside>
+    </section>
 
-  <div class="app-main">
-    <header class="app-topbar">
-      <div>
-        <span class="breadcrumb">Portfolio App · Card UI v3</span>
-        <strong>Remote Mobile & Integration Engineer</strong>
-      </div>
-      <div class="top-actions">
-        <a href="#ai-assistant" class="ui-button secondary">問 AI 助手</a>
-        <a href="#contact" class="ui-button primary">聯絡合作</a>
-      </div>
-    </header>
-
-    <main id="top" class="workspace">
-      <section id="overview" class="hero-app section-card accent-hero panel-span-8">
-        <div class="hero-copy">
-          <p class="status-pill"><span class="live-dot"></span>{hero.status}</p>
-          <h1>許文勳</h1>
-          <h2>{hero.role}</h2>
-          <p>{hero.paragraph}</p>
-          <div class="hero-actions">
-            <a href="#capabilities" class="ui-button primary">查看技術經驗</a>
-            <a href="#ai-assistant" class="ui-button secondary">問 AI 助手</a>
-            <a href="#contact" class="ui-button ghost">聯絡合作</a>
+    <section class="product-showcase" aria-label="Engineer profile app preview">
+      <div class="showcase-glow" aria-hidden="true"></div>
+      <div class="app-window">
+        <div class="window-bar">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <strong>Wen-Hsun Hsu / Collaboration Fit</strong>
+          <small>Card UI v4</small>
+        </div>
+        <div class="app-preview-grid">
+          <aside class="preview-sidebar">
+            <div class="profile-mini"><span>H</span><strong>Wen-Hsun Hsu</strong><small>Available · Remote</small></div>
+            {hero.profile.map(([key, value]) => <div class="profile-mini-row"><span>{key}</span><strong>{value}</strong></div>)}
+          </aside>
+          <div class="preview-main">
+            <div class="preview-card primary-card">
+              <span class="card-eyebrow">Primary Strength</span>
+              <h2>Legacy App Rescue</h2>
+              <p>接手 Objective-C、Swift、Java、Kotlin 舊專案，修 Bug、補文件、整理架構、降低技術債。</p>
+              <div class="tag-row"><span>iOS-first</span><span>Refactoring</span><span>Integration</span></div>
+            </div>
+            <div class="mini-card-grid">
+              {experienceSnapshot.map((item) => <article class="mini-card"><strong>{item.metric}</strong><span>{item.label}</span></article>)}
+            </div>
           </div>
         </div>
-        <div class="hero-console" aria-label="Profile summary">
-          <div class="console-title">
-            <span>Wen-Hsun Hsu / Profile</span>
-            <span class="console-led"></span>
-          </div>
-          {hero.profile.map(([key, value]) => (
-            <div class="console-row"><span>{key}</span><strong>{value}</strong></div>
-          ))}
-        </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="snapshot-grid panel-span-4" aria-label="Experience snapshot">
-        {experienceSnapshot.map((item) => (
-          <article class={`metric-tile tone-${experienceSnapshot.indexOf(item)}`}>
-            <strong>{item.metric}</strong>
-            <span>{item.label}</span>
+    <section id="capabilities" class="section-block">
+      <div class="section-heading">
+        <span>Capabilities</span>
+        <h2>把合作需求整理成清楚的元件卡片</h2>
+        <p>不是列履歷，而是讓訪客快速判斷：能不能接手、能不能整合、能不能遠端穩定交付。</p>
+      </div>
+      <div class="capability-grid">
+        {solveCards.featured.map((card, index) => (
+          <article class={`feature-card tone-${index}`}>
+            <div class="feature-top"><span>0{index + 1}</span><small>{index === 0 ? 'Core' : 'Support'}</small></div>
+            <h3>{card.title}</h3>
+            <p>{card.body}</p>
+            <div class="tag-row">{card.tags.slice(0, 5).map((tag) => <span>{tag}</span>)}</div>
           </article>
         ))}
-      </section>
+      </div>
+    </section>
 
-      <section id="capabilities" class="app-panel section-card accent-cyan panel-span-7">
-        <div class="panel-head">
-          <span>Primary Work</span>
-          <h2>我能協助解決的問題</h2>
-        </div>
-        <div class="solve-stack">
-          {solveCards.featured.map((card, index) => (
-            <article class={index === 0 ? 'solve-item featured' : 'solve-item'}>
-              <div class="solve-index">0{index + 1}</div>
-              <div>
-                <h3>{card.title}</h3>
-                <p>{card.body}</p>
-                <div class="compact-tags">{card.tags.slice(0, 4).map((tag) => <span>{tag}</span>)}</div>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section class="app-panel section-card accent-violet panel-span-5">
-        <div class="panel-head row-head">
-          <div><span>Skills</span><h2>Domains</h2></div>
-          <small>structured, not dumped</small>
-        </div>
+    <section class="section-block split-layout">
+      <article class="panel-card skills-card">
+        <div class="section-heading compact"><span>Skills</span><h2>Skills by domain</h2></div>
         <div class="domain-tabs" role="tablist" aria-label="Skill domains">
           {skillsByDomain.map((group, index) => <button class={`domain-tab ${index === 0 ? 'active' : ''}`} type="button" data-target={group.id}>{group.label}</button>)}
         </div>
-        <div class="domain-panels">
-          {skillsByDomain.map((group, index) => (
-            <div class={`domain-panel ${index === 0 ? '' : 'hidden'}`} data-panel={group.id}>
-              <div class="skill-list">{group.items.map((item) => <span>{item}</span>)}</div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section id="projects" class="app-panel section-card accent-emerald panel-span-6 feature-project">
-        <div class="panel-head">
-          <span>Featured Experience</span>
-          <h2>{projectMap.featured.title}</h2>
-        </div>
-        <p>{projectMap.featured.body}</p>
-        <div class="compact-tags strong">{projectMap.featured.tags.map((tag) => <span>{tag}</span>)}</div>
-      </section>
-
-      <section class="app-panel section-card accent-amber panel-span-6">
-        <div class="panel-head compact-head">
-          <span>Project Cards</span>
-          <h2>其他實務場景</h2>
-        </div>
-        <div class="project-list">
-          {projectMap.items.map((project) => (
-            <article class="project-card">
-              <h3>{project.title}</h3>
-              <p>{project.body}</p>
-              <div class="compact-tags">{project.tags.map((tag) => <span>{tag}</span>)}</div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section id="workflow" class="app-panel section-card accent-violet panel-span-7">
-        <div class="panel-head">
-          <span>Workflow</span>
-          <h2>{aiWorkflow.title}</h2>
-        </div>
-        <p class="panel-copy">{aiWorkflow.description}</p>
-        <div class="workflow-timeline">
-          {aiWorkflow.steps.map((step, index) => (
-            <article class="step-card">
-              <span class="step-number">{String(index + 1).padStart(2, '0')}</span>
-              <strong>{step.title}</strong>
-              <p>{step.body}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section class="app-panel section-card accent-cyan panel-span-5">
-        <div class="panel-head">
-          <span>Remote</span>
-          <h2>Remote-first for 6+ years.</h2>
-        </div>
-        <div class="remote-list">
-          {remoteCards.map((card) => <article class="remote-card"><span class="remote-icon">✓</span><strong>{card.title}</strong><p>{card.body}</p></article>)}
-        </div>
-      </section>
-
-      <section id="ai-assistant" class="app-panel section-card accent-violet ai-panel panel-span-6">
-        <div class="panel-head">
-          <span>AI Assistant</span>
-          <h2>問我的 AI 助手</h2>
-          <p>你可以先詢問我的技術經驗、合作模式、適合職缺、專案類型與可支援工作內容。助手只會根據公開履歷資料回答，若有合作需求，會引導你與本人聯絡。</p>
-        </div>
-        <div class="quick-prompts">
-          {assistantQuestions.map((q) => <button type="button" class="assistant-question" data-question={q} data-reply={mockReplies[q]}>{q}</button>)}
-        </div>
-      </section>
-
-      <section class="app-panel section-card accent-cyan chat-product panel-span-6">
-        <div class="chat-header"><strong>Wen-Hsun AI</strong><span>public profile only</span></div>
-        <div id="chat-log" class="chat-feed">
-          <div class="chat-message bot">你好，我是許文勳的履歷助手。你可以問我他的技術經驗、合作方式，或把職缺貼給我評估適合度。</div>
-        </div>
-        <form id="chat-form" class="chat-input-row">
-          <input id="chat-input" class="app-input" placeholder="輸入問題或貼上職缺摘要…" />
-          <button class="ui-button primary" type="submit">詢問</button>
-        </form>
-      </section>
-
-      <section id="contact" class="app-panel section-card accent-emerald contact-panel panel-span-12">
-        <div class="contact-copy">
-          <div class="panel-head">
-            <span>Contact</span>
-            <h2>聊聊遠端合作或階段性支援</h2>
-            <p>目前開放全遠端、兼職、顧問式或階段性合作。若你需要 App 開發、Flutter 跨平台、API 串接、舊專案維護、Bot、自動化工具或系統整合支援，歡迎聯絡。</p>
+        {skillsByDomain.map((group, index) => (
+          <div class={`domain-panel ${index === 0 ? '' : 'hidden'}`} data-panel={group.id}>
+            <div class="skill-cloud">{group.items.map((item) => <span>{item}</span>)}</div>
           </div>
-          <div class="compact-tags strong">{contactHighlights.map((item) => <span>{item}</span>)}</div>
+        ))}
+      </article>
+      <article id="projects" class="panel-card project-feature">
+        <div class="section-heading compact"><span>Featured</span><h2>{projectMap.featured.title}</h2></div>
+        <p>{projectMap.featured.body}</p>
+        <div class="tag-row strong">{projectMap.featured.tags.map((tag) => <span>{tag}</span>)}</div>
+      </article>
+    </section>
+
+    <section class="section-block project-bento">
+      {projectMap.items.map((project, index) => (
+        <article class={`project-card size-${index % 3}`}>
+          <span class="card-eyebrow">Project Type</span>
+          <h3>{project.title}</h3>
+          <p>{project.body}</p>
+          <div class="tag-row">{project.tags.map((tag) => <span>{tag}</span>)}</div>
+        </article>
+      ))}
+    </section>
+
+    <section id="workflow" class="section-block split-layout">
+      <article class="panel-card workflow-card">
+        <div class="section-heading compact"><span>Workflow</span><h2>{aiWorkflow.title}</h2></div>
+        <p>{aiWorkflow.description}</p>
+        <div class="step-grid">
+          {aiWorkflow.steps.map((step, index) => <article><span>{String(index + 1).padStart(2, '0')}</span><strong>{step.title}</strong><p>{step.body}</p></article>)}
         </div>
-        <form id="contact-form" class="contact-form">
-          <input class="app-input" name="name" placeholder="姓名 / 公司" required />
-          <input class="app-input" type="email" name="email" placeholder="Email" required />
-          <select class="app-input" name="need" required><option value="">合作需求</option>{contactNeeds.map((item) => <option>{item}</option>)}</select>
-          <select class="app-input" name="type" required><option value="">合作型態</option>{cooperationTypes.map((item) => <option>{item}</option>)}</select>
-          <select class="app-input full" name="remote" required><option value="">是否可全遠端</option>{remoteOptions.map((item) => <option>{item}</option>)}</select>
-          <textarea class="app-input full" name="message" rows="5" placeholder="訊息" required></textarea>
-          <button class="ui-button primary full" type="submit">送出合作需求</button>
-          <p id="contact-success" class="contact-success hidden">已收到，謝謝。我會盡快回覆。</p>
-        </form>
-      </section>
-    </main>
-  </div>
+      </article>
+      <article class="panel-card remote-card-block">
+        <div class="section-heading compact"><span>Remote</span><h2>Remote-first for 6+ years.</h2></div>
+        <div class="remote-stack">{remoteCards.map((card) => <div><span>✓</span><strong>{card.title}</strong><p>{card.body}</p></div>)}</div>
+      </article>
+    </section>
+
+    <section id="ai-assistant" class="section-block ai-module">
+      <div class="panel-card ai-copy">
+        <div class="section-heading compact"><span>AI Assistant</span><h2>問我的 AI 助手</h2></div>
+        <p>你可以先詢問我的技術經驗、合作模式、適合職缺、專案類型與可支援工作內容。助手只會根據公開履歷資料回答，若有合作需求，會引導你與本人聯絡。</p>
+        <div class="prompt-grid">{assistantQuestions.map((q) => <button type="button" class="prompt-button" data-question={q} data-reply={mockReplies[q]}>{q}</button>)}</div>
+      </div>
+      <div class="panel-card chat-card">
+        <div class="chat-header"><strong>Wen-Hsun AI</strong><span>public profile only</span></div>
+        <div id="chat-log" class="chat-feed"><div class="chat-message bot">你好，我是許文勳的履歷助手。你可以問我他的技術經驗、合作方式，或把職缺貼給我評估適合度。</div></div>
+        <form id="chat-form" class="chat-form"><input id="chat-input" class="field" placeholder="輸入問題或貼上職缺摘要…" /><button class="button primary" type="submit">詢問</button></form>
+      </div>
+    </section>
+
+    <section id="contact" class="section-block contact-module">
+      <div class="panel-card contact-intro">
+        <div class="section-heading compact"><span>Contact</span><h2>聊聊遠端合作或階段性支援</h2></div>
+        <p>目前開放全遠端、兼職、顧問式或階段性合作。若你需要 App 開發、Flutter 跨平台、API 串接、舊專案維護、Bot、自動化工具或系統整合支援，歡迎聯絡。</p>
+        <div class="tag-row strong">{contactHighlights.map((item) => <span>{item}</span>)}</div>
+      </div>
+      <form id="contact-form" class="panel-card contact-form">
+        <input class="field" name="name" placeholder="姓名 / 公司" required />
+        <input class="field" type="email" name="email" placeholder="Email" required />
+        <select class="field" name="need" required><option value="">合作需求</option>{contactNeeds.map((item) => <option>{item}</option>)}</select>
+        <select class="field" name="type" required><option value="">合作型態</option>{cooperationTypes.map((item) => <option>{item}</option>)}</select>
+        <select class="field full" name="remote" required><option value="">是否可全遠端</option>{remoteOptions.map((item) => <option>{item}</option>)}</select>
+        <textarea class="field full" name="message" rows="5" placeholder="訊息" required></textarea>
+        <button class="button primary full" type="submit">送出合作需求</button>
+        <p id="contact-success" class="success-note hidden">已收到，謝謝。我會盡快回覆。</p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="linear-footer">以上內容大致整理了許文勳的開發經歷。若您對這位長期與 iOS、Android、Flutter、API、Bot、SIP/VoIP、BLE 以及各種舊專案和平共處的工程師有興趣，歡迎聯絡本人，或先詢問旁邊那位 AI 助手。</footer>
 </div>
-<footer class="app-footer">以上內容大致整理了許文勳的開發經歷。若您對這位長期與 iOS、Android、Flutter、API、Bot、SIP/VoIP、BLE 以及各種舊專案和平共處的工程師有興趣，歡迎聯絡本人，或先詢問旁邊那位 AI 助手。</footer>
 <script>
   const tabs = document.querySelectorAll<HTMLButtonElement>('.domain-tab');
   const panels = document.querySelectorAll<HTMLElement>('.domain-panel');
@@ -232,7 +172,7 @@ import { contactNeeds, cooperationTypes, remoteOptions } from '../data/contact';
     bubble.textContent = text;
     log.appendChild(bubble);
   };
-  document.querySelectorAll<HTMLButtonElement>('.assistant-question').forEach((button) => {
+  document.querySelectorAll<HTMLButtonElement>('.prompt-button').forEach((button) => {
     button.addEventListener('click', () => {
       addBubble(button.dataset.question || '', 'user');
       addBubble(button.dataset.reply || '正式版會連接 /api/chat，並只根據公開履歷資料回答。');
