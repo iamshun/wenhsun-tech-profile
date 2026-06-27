@@ -4,7 +4,7 @@
   "description": "Personal technical landing page for Wen-Hsun Hsu",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/relativize-assets.mjs",
     "preview": "astro preview",
     "check": "astro check"
   },
