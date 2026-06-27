@@ -183,7 +183,7 @@ import { contactNeeds, cooperationTypes, remoteOptions } from '../data/contact';
     const value = input?.value?.trim();
     if (!value) return;
     addBubble(value, 'user');
-    addBubble('目前先以 mock 回覆呈現正式產品 UI。正式版會透過 /api/chat 回答，API token 只會放在伺服端，不會暴露前端。');
+    addBubble('真的串接API Token會燒錢錢，所以只支援選取左邊預設的題目問答XD');
     if (input) input.value = '';
   });
 
