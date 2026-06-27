@@ -1,0 +1,252 @@
+---
+import { hero, experienceSnapshot, solveCards, skillsByDomain, projectMap, aiWorkflow, remoteCards, contactHighlights } from '../data/profile';
+import { assistantQuestions, mockReplies } from '../data/chat';
+import { contactNeeds, cooperationTypes, remoteOptions } from '../data/contact';
+
+---
+<div class="app-shell">
+  <aside class="app-sidebar" aria-label="Profile navigation">
+    <a href="#top" class="identity-card">
+      <span class="avatar-mark">H</span>
+      <span>
+        <strong>許文勳</strong>
+        <small>Wen-Hsun Hsu</small>
+      </span>
+    </a>
+
+    <nav class="side-nav">
+      <a href="#overview" class="active">Overview</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#projects">Projects</a>
+      <a href="#workflow">Workflow</a>
+      <a href="#ai-assistant">AI Assistant</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="sidebar-status">
+      <span class="live-dot"></span>
+      <div>
+        <strong>Available</strong>
+        <small>Remote / Part-time / Consulting</small>
+      </div>
+    </div>
+  </aside>
+
+  <div class="app-main">
+    <header class="app-topbar">
+      <div>
+        <span class="breadcrumb">Portfolio App</span>
+        <strong>Remote Mobile & Integration Engineer</strong>
+      </div>
+      <div class="top-actions">
+        <a href="#ai-assistant" class="ui-button secondary">問 AI 助手</a>
+        <a href="#contact" class="ui-button primary">聯絡合作</a>
+      </div>
+    </header>
+
+    <main id="top" class="workspace">
+      <section id="overview" class="hero-app panel-span-8">
+        <div class="hero-copy">
+          <p class="status-pill"><span class="live-dot"></span>{hero.status}</p>
+          <h1>許文勳</h1>
+          <h2>{hero.role}</h2>
+          <p>{hero.paragraph}</p>
+          <div class="hero-actions">
+            <a href="#capabilities" class="ui-button primary">查看技術經驗</a>
+            <a href="#ai-assistant" class="ui-button secondary">問 AI 助手</a>
+            <a href="#contact" class="ui-button ghost">聯絡合作</a>
+          </div>
+        </div>
+        <div class="hero-console" aria-label="Profile summary">
+          <div class="console-title">
+            <span>Wen-Hsun Hsu / Profile</span>
+            <span class="console-led"></span>
+          </div>
+          {hero.profile.map(([key, value]) => (
+            <div class="console-row"><span>{key}</span><strong>{value}</strong></div>
+          ))}
+        </div>
+      </section>
+
+      <section class="snapshot-grid panel-span-4" aria-label="Experience snapshot">
+        {experienceSnapshot.map((item) => (
+          <article class="metric-tile">
+            <strong>{item.metric}</strong>
+            <span>{item.label}</span>
+          </article>
+        ))}
+      </section>
+
+      <section id="capabilities" class="app-panel panel-span-7">
+        <div class="panel-head">
+          <span>Primary Work</span>
+          <h2>我能協助解決的問題</h2>
+        </div>
+        <div class="solve-stack">
+          {solveCards.featured.map((card, index) => (
+            <article class={index === 0 ? 'solve-item featured' : 'solve-item'}>
+              <div class="solve-index">0{index + 1}</div>
+              <div>
+                <h3>{card.title}</h3>
+                <p>{card.body}</p>
+                <div class="compact-tags">{card.tags.slice(0, 4).map((tag) => <span>{tag}</span>)}</div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="app-panel panel-span-5">
+        <div class="panel-head row-head">
+          <div><span>Skills</span><h2>Domains</h2></div>
+          <small>structured, not dumped</small>
+        </div>
+        <div class="domain-tabs" role="tablist" aria-label="Skill domains">
+          {skillsByDomain.map((group, index) => <button class={`domain-tab ${index === 0 ? 'active' : ''}`} type="button" data-target={group.id}>{group.label}</button>)}
+        </div>
+        <div class="domain-panels">
+          {skillsByDomain.map((group, index) => (
+            <div class={`domain-panel ${index === 0 ? '' : 'hidden'}`} data-panel={group.id}>
+              <div class="skill-list">{group.items.map((item) => <span>{item}</span>)}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="projects" class="app-panel panel-span-6 feature-project">
+        <div class="panel-head">
+          <span>Featured Experience</span>
+          <h2>{projectMap.featured.title}</h2>
+        </div>
+        <p>{projectMap.featured.body}</p>
+        <div class="compact-tags strong">{projectMap.featured.tags.map((tag) => <span>{tag}</span>)}</div>
+      </section>
+
+      <section class="app-panel panel-span-6">
+        <div class="project-list">
+          {projectMap.items.map((project) => (
+            <article>
+              <h3>{project.title}</h3>
+              <p>{project.body}</p>
+              <div class="compact-tags">{project.tags.map((tag) => <span>{tag}</span>)}</div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="workflow" class="app-panel panel-span-7">
+        <div class="panel-head">
+          <span>Workflow</span>
+          <h2>{aiWorkflow.title}</h2>
+        </div>
+        <p class="panel-copy">{aiWorkflow.description}</p>
+        <div class="workflow-timeline">
+          {aiWorkflow.steps.map((step, index) => (
+            <article>
+              <span>{String(index + 1).padStart(2, '0')}</span>
+              <strong>{step.title}</strong>
+              <p>{step.body}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="app-panel panel-span-5">
+        <div class="panel-head">
+          <span>Remote</span>
+          <h2>Remote-first for 6+ years.</h2>
+        </div>
+        <div class="remote-list">
+          {remoteCards.map((card) => <article><strong>{card.title}</strong><p>{card.body}</p></article>)}
+        </div>
+      </section>
+
+      <section id="ai-assistant" class="app-panel ai-panel panel-span-6">
+        <div class="panel-head">
+          <span>AI Assistant</span>
+          <h2>問我的 AI 助手</h2>
+          <p>你可以先詢問我的技術經驗、合作模式、適合職缺、專案類型與可支援工作內容。助手只會根據公開履歷資料回答，若有合作需求，會引導你與本人聯絡。</p>
+        </div>
+        <div class="quick-prompts">
+          {assistantQuestions.map((q) => <button type="button" class="assistant-question" data-question={q} data-reply={mockReplies[q]}>{q}</button>)}
+        </div>
+      </section>
+
+      <section class="app-panel chat-product panel-span-6">
+        <div class="chat-header"><strong>Wen-Hsun AI</strong><span>public profile only</span></div>
+        <div id="chat-log" class="chat-feed">
+          <div class="chat-message bot">你好，我是許文勳的履歷助手。你可以問我他的技術經驗、合作方式，或把職缺貼給我評估適合度。</div>
+        </div>
+        <form id="chat-form" class="chat-input-row">
+          <input id="chat-input" class="app-input" placeholder="輸入問題或貼上職缺摘要…" />
+          <button class="ui-button primary" type="submit">詢問</button>
+        </form>
+      </section>
+
+      <section id="contact" class="app-panel contact-panel panel-span-12">
+        <div class="contact-copy">
+          <div class="panel-head">
+            <span>Contact</span>
+            <h2>聊聊遠端合作或階段性支援</h2>
+            <p>目前開放全遠端、兼職、顧問式或階段性合作。若你需要 App 開發、Flutter 跨平台、API 串接、舊專案維護、Bot、自動化工具或系統整合支援，歡迎聯絡。</p>
+          </div>
+          <div class="compact-tags strong">{contactHighlights.map((item) => <span>{item}</span>)}</div>
+        </div>
+        <form id="contact-form" class="contact-form">
+          <input class="app-input" name="name" placeholder="姓名 / 公司" required />
+          <input class="app-input" type="email" name="email" placeholder="Email" required />
+          <select class="app-input" name="need" required><option value="">合作需求</option>{contactNeeds.map((item) => <option>{item}</option>)}</select>
+          <select class="app-input" name="type" required><option value="">合作型態</option>{cooperationTypes.map((item) => <option>{item}</option>)}</select>
+          <select class="app-input full" name="remote" required><option value="">是否可全遠端</option>{remoteOptions.map((item) => <option>{item}</option>)}</select>
+          <textarea class="app-input full" name="message" rows="5" placeholder="訊息" required></textarea>
+          <button class="ui-button primary full" type="submit">送出合作需求</button>
+          <p id="contact-success" class="contact-success hidden">已收到，謝謝。我會盡快回覆。</p>
+        </form>
+      </section>
+    </main>
+  </div>
+</div>
+<footer class="app-footer">以上內容大致整理了許文勳的開發經歷。若您對這位長期與 iOS、Android、Flutter、API、Bot、SIP/VoIP、BLE 以及各種舊專案和平共處的工程師有興趣，歡迎聯絡本人，或先詢問旁邊那位 AI 助手。</footer>
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('.domain-tab');
+  const panels = document.querySelectorAll<HTMLElement>('.domain-panel');
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.target;
+      tabs.forEach((item) => item.classList.toggle('active', item === tab));
+      panels.forEach((panel) => panel.classList.toggle('hidden', panel.dataset.panel !== target));
+    });
+  });
+
+  const log = document.querySelector('#chat-log');
+  const form = document.querySelector('#chat-form');
+  const input = document.querySelector<HTMLInputElement>('#chat-input');
+  const addBubble = (text: string, side = 'bot') => {
+    if (!log) return;
+    const bubble = document.createElement('div');
+    bubble.className = side === 'user' ? 'chat-message user' : 'chat-message bot';
+    bubble.textContent = text;
+    log.appendChild(bubble);
+  };
+  document.querySelectorAll<HTMLButtonElement>('.assistant-question').forEach((button) => {
+    button.addEventListener('click', () => {
+      addBubble(button.dataset.question || '', 'user');
+      addBubble(button.dataset.reply || '正式版會連接 /api/chat，並只根據公開履歷資料回答。');
+    });
+  });
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const value = input?.value?.trim();
+    if (!value) return;
+    addBubble(value, 'user');
+    addBubble('目前先以 mock 回覆呈現正式產品 UI。正式版會透過 /api/chat 回答，API token 只會放在伺服端，不會暴露前端。');
+    if (input) input.value = '';
+  });
+
+  const contactForm = document.querySelector('#contact-form');
+  const success = document.querySelector('#contact-success');
+  contactForm?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    success?.classList.remove('hidden');
+  });
+</script>
