@@ -143,8 +143,10 @@ import { contactNeeds, cooperationTypes, remoteOptions } from '../data/contact';
         <select class="field" name="type" required><option value="">合作型態</option>{cooperationTypes.map((item) => <option>{item}</option>)}</select>
         <select class="field full" name="remote" required><option value="">是否可全遠端</option>{remoteOptions.map((item) => <option>{item}</option>)}</select>
         <textarea class="field full" name="message" rows="5" placeholder="訊息" required></textarea>
-        <button class="button primary full" type="submit">送出合作需求</button>
+        <input class="contact-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <button id="contact-submit" class="button primary full" type="submit">送出合作需求</button>
         <p id="contact-success" class="success-note hidden">已收到，謝謝。我會盡快回覆。</p>
+        <p id="contact-error" class="error-note hidden">送出失敗，請稍後再試或直接聯絡本人。</p>
       </form>
     </section>
   </main>
@@ -187,10 +189,33 @@ import { contactNeeds, cooperationTypes, remoteOptions } from '../data/contact';
     if (input) input.value = '';
   });
 
-  const contactForm = document.querySelector('#contact-form');
+  const contactForm = document.querySelector<HTMLFormElement>('#contact-form');
   const success = document.querySelector('#contact-success');
-  contactForm?.addEventListener('submit', (event) => {
+  const errorNote = document.querySelector('#contact-error');
+  const submitButton = document.querySelector<HTMLButtonElement>('#contact-submit');
+  contactForm?.addEventListener('submit', async (event) => {
     event.preventDefault();
-    success?.classList.remove('hidden');
+    success?.classList.add('hidden');
+    errorNote?.classList.add('hidden');
+    if (!contactForm || !submitButton) return;
+    submitButton.disabled = true;
+    submitButton.textContent = '送出中…';
+    const payload = Object.fromEntries(new FormData(contactForm).entries());
+    try {
+      const response = await fetch('api/contact', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const result = await response.json().catch(() => ({})) as { ok?: boolean; error?: string };
+      if (!response.ok || !result.ok) throw new Error(result.error || 'send_failed');
+      success?.classList.remove('hidden');
+      contactForm.reset();
+    } catch (error) {
+      errorNote?.classList.remove('hidden');
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = '送出合作需求';
+    }
   });
 </script>

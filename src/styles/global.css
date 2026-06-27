@@ -228,6 +228,8 @@ button { color: inherit; }
 .contact-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .contact-form .full, .success-note { grid-column: 1 / -1; }
 .success-note { margin: 0; border: 1px solid rgba(53,211,153,.24); border-radius: 16px; background: rgba(53,211,153,.10); color: #c8f7dc; padding: 12px 14px; }
+.error-note { grid-column: 1 / -1; margin: 0; border: 1px solid rgba(251,113,133,.26); border-radius: 16px; background: rgba(251,113,133,.10); color: #fecdd3; padding: 12px 14px; }
+.contact-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 .linear-footer { width: min(1180px, calc(100% - 32px)); margin: 96px auto 0; border: 1px solid var(--line); border-radius: 24px; background: rgba(255,255,255,.045); color: var(--muted); line-height: 1.8; text-align: center; padding: 24px; }
 
 /* Compatibility for older component names if rendered elsewhere */
