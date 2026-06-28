@@ -1,7 +1,7 @@
 {
   "name": "wenhsun-tech-profile",
   "version": "1.0.0",
-  "description": "Personal technical landing page for Andy HSU",
+  "description": "Personal technical landing page for Andy Hsu",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build && node scripts/relativize-assets.mjs",

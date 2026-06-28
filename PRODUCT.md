@@ -6,7 +6,7 @@ product
 
 ## Users
 
-Hiring managers, founders, product owners, and technical leads evaluating Andy HSU for remote mobile engineering, legacy app rescue, integration consulting, or staged collaboration. They arrive with a concrete need and want to know fit quickly: what he is strongest at, what systems he can handle, and how to contact him.
+Hiring managers, founders, product owners, and technical leads evaluating Andy Hsu for remote mobile engineering, legacy app rescue, integration consulting, or staged collaboration. They arrive with a concrete need and want to know fit quickly: what he is strongest at, what systems he can handle, and how to contact him.
 
 ## Product Purpose
 

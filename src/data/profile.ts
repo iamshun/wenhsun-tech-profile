@@ -1,6 +1,6 @@
 export const hero = {
   status: 'Available for Remote / Part-time / Consulting',
-  name: 'Andy HSU',
+  name: 'Andy Hsu',
   role: 'Remote Mobile & Integration Engineer',
   paragraph:
     '自 2010 年起專注於 iOS、Android、Flutter 與系統整合。擅長舊專案維護、API 串接、SIP/VoIP、BLE 軟硬整合與 AI 輔助開發流程。',

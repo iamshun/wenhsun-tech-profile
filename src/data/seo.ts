@@ -3,8 +3,8 @@ import { site } from './site';
 export const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'Person',
-  name: 'Andy HSU',
-  alternateName: 'Andy HSU',
+  name: 'Andy Hsu',
+  alternateName: 'Andy Hsu',
   jobTitle: site.englishTitle,
   url: site.url,
   knowsAbout: ['iOS', 'Objective-C', 'Swift', 'Android', 'Kotlin', 'Flutter', 'Dart', 'API Integration', 'SIP/VoIP', 'BLE', 'AI-assisted development', 'Remote Work'],
