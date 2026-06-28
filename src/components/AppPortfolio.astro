@@ -5,7 +5,7 @@ import { contactNeeds, cooperationTypes, remoteOptions } from '../data/contact';
 ---
 <div class="linear-page">
   <header class="linear-nav">
-    <a href="#top" class="brand-lockup"><span class="brand-mark">H</span><span>Andy HSU</span></a>
+    <a href="#top" class="brand-lockup"><span class="brand-mark">A</span><span>Andy HSU</span></a>
     <nav>
       <a href="#capabilities">Capabilities</a>
       <a href="#projects">Projects</a>
@@ -19,10 +19,11 @@ import { contactNeeds, cooperationTypes, remoteOptions } from '../data/contact';
   <main id="top">
     <section class="linear-hero">
       <div class="hero-status"><span></span>{hero.status}</div>
+      <div class="tennis-kicker">☀️ Sunny court portfolio · tennis easter eggs included</div>
       <h1>Andy HSU<br /><em>Remote Mobile & Integration Engineer</em></h1>
       <p>{hero.paragraph}</p>
       <div class="hero-actions">
-        <a href="#capabilities" class="button primary">查看技術經驗</a>
+        <a href="#capabilities" class="button primary">查看技術經驗 🎾</a>
         <a href="#ai-assistant" class="button secondary">問 AI 助手</a>
       </div>
     </section>
@@ -55,11 +56,24 @@ import { contactNeeds, cooperationTypes, remoteOptions } from '../data/contact';
       </div>
     </section>
 
+    <section class="section-block tennis-scoreboard" aria-label="Tennis style easter eggs">
+      <div class="score-card">
+        <span class="score-label">Match point</span>
+        <strong>Love · 15 · 30 · 40 · Ship</strong>
+        <p>彩蛋：把專案從發球、接發、底線拉鋸一路打到穩定交付。看到網球符號，就代表這裡藏了一個合作節奏提示。</p>
+      </div>
+      <div class="score-card court-note">
+        <span class="score-label">Court note</span>
+        <strong>Baseline calm, net-play fast.</strong>
+        <p>舊專案維護像底線抽球：穩定、不急躁；API/Bot/整合像網前截擊：反應快、落點準。</p>
+      </div>
+    </section>
+
     <section id="capabilities" class="section-block">
       <div class="section-heading">
-        <span>Capabilities</span>
-        <h2>把合作需求整理成清楚的元件卡片</h2>
-        <p>不是列履歷，而是讓訪客快速判斷：能不能接手、能不能整合、能不能遠端穩定交付。</p>
+        <span>Capabilities · Court zones</span>
+        <h2>像球場分區一樣，快速看懂 Andy HSU 能支援哪一拍</h2>
+        <p>保留原本清楚的卡片結構，換成陽光運動感：每張卡片都是一個落點，讓訪客快速判斷能不能接手、整合與遠端交付。</p>
       </div>
       <div class="capability-grid">
         {solveCards.featured.map((card, index) => (
@@ -95,7 +109,7 @@ import { contactNeeds, cooperationTypes, remoteOptions } from '../data/contact';
     <section class="section-block project-bento">
       {projectMap.items.map((project, index) => (
         <article class={`project-card size-${index % 3}`}>
-          <span class="card-eyebrow">Project Type</span>
+          <span class="card-eyebrow">Project Rally</span>
           <h3>{project.title}</h3>
           <p>{project.body}</p>
           <div class="tag-row">{project.tags.map((tag) => <span>{tag}</span>)}</div>
@@ -119,12 +133,12 @@ import { contactNeeds, cooperationTypes, remoteOptions } from '../data/contact';
 
     <section id="ai-assistant" class="section-block ai-module">
       <div class="panel-card ai-copy">
-        <div class="section-heading compact"><span>AI Assistant</span><h2>問我的 AI 助手</h2></div>
+        <div class="section-heading compact"><span>AI Assistant · Ball machine</span><h2>問我的 AI 助手</h2></div>
         <p>你可以先詢問我的技術經驗、合作模式、適合職缺、專案類型與可支援工作內容。助手只會根據公開履歷資料回答，若有合作需求，會引導你與本人聯絡。</p>
         <div class="prompt-grid">{assistantQuestions.map((q) => <button type="button" class="prompt-button" data-question={q} data-reply={mockReplies[q]}>{q}</button>)}</div>
       </div>
       <div class="panel-card chat-card">
-        <div class="chat-header"><strong>Andy AI</strong><span>public profile only</span></div>
+        <div class="chat-header"><strong>Andy AI 🎾</strong><span>public profile only</span></div>
         <div id="chat-log" class="chat-feed"><div class="chat-message bot">你好，我是Andy HSU的履歷助手。你可以問我他的技術經驗、合作方式，或把職缺貼給我評估適合度。</div></div>
         <form id="chat-form" class="chat-form"><input id="chat-input" class="field" placeholder="輸入問題或貼上職缺摘要…" /><button class="button primary" type="submit">詢問</button></form>
       </div>
@@ -132,7 +146,7 @@ import { contactNeeds, cooperationTypes, remoteOptions } from '../data/contact';
 
     <section id="contact" class="section-block contact-module">
       <div class="panel-card contact-intro">
-        <div class="section-heading compact"><span>Contact</span><h2>聊聊遠端合作或階段性支援</h2></div>
+        <div class="section-heading compact"><span>Contact · Serve request</span><h2>聊聊遠端合作或階段性支援</h2></div>
         <p>目前開放全遠端、兼職、顧問式或階段性合作。若你需要 App 開發、Flutter 跨平台、API 串接、舊專案維護、Bot、自動化工具或系統整合支援，歡迎聯絡。</p>
         <div class="tag-row strong">{contactHighlights.map((item) => <span>{item}</span>)}</div>
       </div>
@@ -151,7 +165,7 @@ import { contactNeeds, cooperationTypes, remoteOptions } from '../data/contact';
     </section>
   </main>
 
-  <footer class="linear-footer">以上內容大致整理了Andy HSU的開發經歷。若您對這位長期與 iOS、Android、Flutter、API、Bot、SIP/VoIP、BLE 以及各種舊專案和平共處的工程師有興趣，歡迎聯絡本人，或先詢問旁邊那位 AI 助手。</footer>
+  <footer class="linear-footer">🎾 Game, set, ship. 以上內容大致整理了Andy HSU的開發經歷。若您對這位長期與 iOS、Android、Flutter、API、Bot、SIP/VoIP、BLE 以及各種舊專案和平共處的工程師有興趣，歡迎聯絡本人，或先詢問旁邊那位 AI 助手。</footer>
 </div>
 <script>
   const tabs = document.querySelectorAll<HTMLButtonElement>('.domain-tab');
