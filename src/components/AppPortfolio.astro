@@ -1,5 +1,5 @@
 ---
-import { hero, experienceSnapshot, solveCards, skillsByDomain, projectMap, aiWorkflow, remoteCards, contactHighlights } from '../data/profile';
+import { hero, experienceSnapshot, solveCards, skillsByDomain, projectMap, contactHighlights } from '../data/profile';
 import { assistantQuestions, mockReplies } from '../data/chat';
 import { contactNeeds, cooperationTypes, remoteOptions } from '../data/contact';
 const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
@@ -10,7 +10,6 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
     <nav>
       <a href="#capabilities">Capabilities</a>
       <a href="#projects">Projects</a>
-      <a href="#workflow">Workflow</a>
       <a href="#ai-assistant">AI Assistant</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -115,20 +114,6 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
           <div class="tag-row">{project.tags.map((tag) => <span>{tag}</span>)}</div>
         </article>
       ))}
-    </section>
-
-    <section id="workflow" class="section-block split-layout">
-      <article class="panel-card workflow-card">
-        <div class="section-heading compact"><span>Workflow</span><h2>{aiWorkflow.title}</h2></div>
-        <p>{aiWorkflow.description}</p>
-        <div class="step-grid">
-          {aiWorkflow.steps.map((step, index) => <article><span>{String(index + 1).padStart(2, '0')}</span><strong>{step.title}</strong><p>{step.body}</p></article>)}
-        </div>
-      </article>
-      <article class="panel-card remote-card-block">
-        <div class="section-heading compact"><span>Remote</span><h2>Remote-first for 6+ years.</h2></div>
-        <div class="remote-stack">{remoteCards.map((card) => <div><span>✓</span><strong>{card.title}</strong><p>{card.body}</p></div>)}</div>
-      </article>
     </section>
 
     <section id="ai-assistant" class="section-block ai-module">
