@@ -5,7 +5,7 @@ import { extname, join, normalize } from 'node:path';
 
 const PORT = Number(process.env.PORT || 8080);
 const DIST = join(process.cwd(), 'dist');
-const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || '';
+const TELEGRAM_BOT_TOKEN = process.env.CONTACT_TELEGRAM_BOT_TOKEN || process.env.WENHSUN_TELEGRAM_BOT_TOKEN || process.env.SITE_TELEGRAM_BOT_TOKEN || process.env.TELEGRAM_BOT_TOKEN || '';
 const TELEGRAM_CHAT_ID = process.env.CONTACT_TELEGRAM_CHAT_ID || process.env.TELEGRAM_CONTACT_CHAT_ID || process.env.TELEGRAM_DM_ALLOW_FROM || '8565730752';
 const SITE_ORIGIN = process.env.SITE_ORIGIN || 'https://tools.tothetenniscourt.com';
 const MAX_BODY_BYTES = 12_000;
