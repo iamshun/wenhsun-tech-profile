@@ -10,4 +10,5 @@ export const structuredData = {
   knowsAbout: ['iOS', 'Objective-C', 'Swift', 'Android', 'Kotlin', 'Flutter', 'Dart', 'API Integration', 'SIP/VoIP', 'BLE', 'AI-assisted development', 'Remote Work'],
   worksFor: { '@type': 'Organization', name: 'Independent / Remote collaboration' },
   description: site.description,
+  sameAs: ['https://github.com/iamshun'],
 };

@@ -185,7 +185,7 @@ createServer(async (req, res) => {
   const url = new URL(req.url || '/', 'http://localhost');
   const stripped = stripSitePrefix(url.pathname);
   if (stripped === '/api/contact') return handleContact(req, res);
-  if (stripped === '/api/health') return json(res, 200, { ok: true, telegramConfigured: Boolean(TELEGRAM_BOT_TOKEN) });
+  if (stripped === '/api/health') return json(res, 405, { ok: false, error: 'method_not_allowed' });
   return serveStatic(req, res, url.pathname);
 }).listen(PORT, '0.0.0.0', () => {
   console.log(`wenhsun-tech-profile server listening on ${PORT}`);
