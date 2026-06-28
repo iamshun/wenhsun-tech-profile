@@ -2,6 +2,6 @@ import { defineConfig } from 'astro/config';
 import tailwind from '@astrojs/tailwind';
 
 export default defineConfig({
-  site: 'https://wenhsun-tech-profile.pages.dev',
+  site: 'https://andy.tothetenniscourt.com',
   integrations: [tailwind({ applyBaseStyles: false })],
 });

@@ -32,12 +32,12 @@ import { contactNeeds, cooperationTypes, remoteOptions } from '../data/contact';
       <div class="app-window">
         <div class="window-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <strong>Wen-Hsun Hsu / Collaboration Fit</strong>
+          <strong>Andy Hsu / Collaboration Fit</strong>
           <small>Card UI v4</small>
         </div>
         <div class="app-preview-grid">
           <aside class="preview-sidebar">
-            <div class="profile-mini"><span>H</span><strong>Wen-Hsun Hsu</strong><small>Available · Remote</small></div>
+            <div class="profile-mini"><span>A</span><strong>Andy Hsu</strong><small>Available · Remote</small></div>
             {hero.profile.map(([key, value]) => <div class="profile-mini-row"><span>{key}</span><strong>{value}</strong></div>)}
           </aside>
           <div class="preview-main">
@@ -124,7 +124,7 @@ import { contactNeeds, cooperationTypes, remoteOptions } from '../data/contact';
         <div class="prompt-grid">{assistantQuestions.map((q) => <button type="button" class="prompt-button" data-question={q} data-reply={mockReplies[q]}>{q}</button>)}</div>
       </div>
       <div class="panel-card chat-card">
-        <div class="chat-header"><strong>Wen-Hsun AI</strong><span>public profile only</span></div>
+        <div class="chat-header"><strong>Andy AI</strong><span>public profile only</span></div>
         <div id="chat-log" class="chat-feed"><div class="chat-message bot">你好，我是許文勳的履歷助手。你可以問我他的技術經驗、合作方式，或把職缺貼給我評估適合度。</div></div>
         <form id="chat-form" class="chat-form"><input id="chat-input" class="field" placeholder="輸入問題或貼上職缺摘要…" /><button class="button primary" type="submit">詢問</button></form>
       </div>

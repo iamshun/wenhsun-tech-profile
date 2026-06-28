@@ -1,4 +1,4 @@
-# 許文勳 Wen-Hsun Hsu｜個人技術介紹網站
+# 許文勳 Andy Hsu｜個人技術介紹網站
 
 Astro + TypeScript + Tailwind CSS 單頁式 landing page，定位為遠端兼職、顧問式、階段性合作的接案與求職入口。
 
