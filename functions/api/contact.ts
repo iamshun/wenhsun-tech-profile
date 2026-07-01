@@ -4,6 +4,7 @@ interface Env {
   TELEGRAM_BOT_TOKEN?: string;
   TELEGRAM_TARGET_USER_ID?: string;
   TURNSTILE_SECRET_KEY?: string;
+  CONTACT_DB?: D1Database;
   RL?: {
     get(key: string): Promise<string | null>;
     put(key: string, value: string, options?: { expirationTtl?: number }): Promise<void>;
@@ -13,6 +14,7 @@ interface Env {
 const MAX_BODY_BYTES = 12_000;
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_REQUESTS_PER_WINDOW = 5;
+const RETRY_BATCH_SIZE = 3;
 const rateMap = new Map<string, { count: number; resetAt: number }>();
 
 const securityHeaders = {
@@ -24,6 +26,22 @@ const securityHeaders = {
   'strict-transport-security': 'max-age=31536000; includeSubDomains; preload',
   'permissions-policy': 'geolocation=(), microphone=(), camera=()',
   'content-security-policy': "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' https://challenges.cloudflare.com 'sha256-iXWZviHMggIiZLdwk7AfyDyplvNxQb9JhCOi3pOj8hM='; frame-src https://challenges.cloudflare.com; connect-src 'self' https://challenges.cloudflare.com; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+};
+
+type ContactPayload = {
+  name: string;
+  email: string;
+  need: string;
+  type: string;
+  remote: string;
+  message: string;
+};
+
+type StoredContact = ContactPayload & {
+  id: string;
+  ip: string;
+  message_text: string;
+  attempts: number;
 };
 
 function json(status: number, body: Record<string, unknown>) {
@@ -114,29 +132,110 @@ async function sendTelegram(env: Env, message: string) {
   }
 }
 
-function formatContactMessage(data: Record<string, unknown>, ip: string) {
-  const name = textValue(data.name, 120);
-  const email = textValue(data.email, 180);
-  const need = textValue(data.need, 120);
-  const type = textValue(data.type, 120);
-  const remote = textValue(data.remote, 120);
-  const message = textValue(data.message, 1200);
+function contactPayload(data: Record<string, unknown>): ContactPayload {
+  return {
+    name: textValue(data.name, 120),
+    email: textValue(data.email, 180),
+    need: textValue(data.need, 120),
+    type: textValue(data.type, 120),
+    remote: textValue(data.remote, 120),
+    message: textValue(data.message, 1200),
+  };
+}
 
+function formatContactMessage(data: ContactPayload, ip: string, submittedAt = new Date().toISOString()) {
   return [
     '📩 Andy Hsu 新合作詢問',
     '',
-    `姓名 / 公司：${name || '(未填)'}`,
-    `Email：${email || '(未填)'}`,
-    `合作需求：${need || '(未填)'}`,
-    `合作型態：${type || '(未填)'}`,
-    `是否可全遠端：${remote || '(未填)'}`,
+    `姓名 / 公司：${data.name || '(未填)'}`,
+    `Email：${data.email || '(未填)'}`,
+    `合作需求：${data.need || '(未填)'}`,
+    `合作型態：${data.type || '(未填)'}`,
+    `是否可全遠端：${data.remote || '(未填)'}`,
     '',
     '訊息：',
-    message || '(未填)',
+    data.message || '(未填)',
     '',
     `來源 IP：${ip}`,
-    `時間：${new Date().toISOString()}`,
+    `時間：${submittedAt}`,
   ].join('\n');
+}
+
+async function ensureContactTable(db: D1Database) {
+  await db
+    .prepare(
+      `CREATE TABLE IF NOT EXISTS contact_messages (
+        id TEXT PRIMARY KEY,
+        created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+        updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+        status TEXT NOT NULL CHECK (status IN ('pending', 'sent', 'failed')),
+        attempts INTEGER NOT NULL DEFAULT 0,
+        last_error TEXT,
+        ip TEXT,
+        name TEXT,
+        email TEXT,
+        need TEXT,
+        type TEXT,
+        remote TEXT,
+        message TEXT,
+        telegram_text TEXT NOT NULL
+      )`,
+    )
+    .run();
+  await db.prepare('CREATE INDEX IF NOT EXISTS idx_contact_messages_status_updated ON contact_messages(status, updated_at)').run();
+  await db.prepare('CREATE INDEX IF NOT EXISTS idx_contact_messages_created_at ON contact_messages(created_at DESC)').run();
+}
+
+async function storeContact(env: Env, payload: ContactPayload, ip: string, telegramText: string) {
+  if (!env.CONTACT_DB) return null;
+  const id = crypto.randomUUID();
+  await ensureContactTable(env.CONTACT_DB);
+  await env.CONTACT_DB.prepare(
+    `INSERT INTO contact_messages (id, status, ip, name, email, need, type, remote, message, telegram_text)
+     VALUES (?, 'pending', ?, ?, ?, ?, ?, ?, ?, ?)`,
+  )
+    .bind(id, ip, payload.name, payload.email, payload.need, payload.type, payload.remote, payload.message, telegramText)
+    .run();
+  return id;
+}
+
+async function markContact(env: Env, id: string | null, status: 'sent' | 'failed', error?: unknown) {
+  if (!env.CONTACT_DB || !id) return;
+  const lastError = error ? String((error as Error)?.message || error).slice(0, 500) : null;
+  await env.CONTACT_DB.prepare(
+    `UPDATE contact_messages
+     SET status = ?, attempts = attempts + 1, last_error = ?, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now')
+     WHERE id = ?`,
+  )
+    .bind(status, lastError, id)
+    .run();
+}
+
+async function retryStoredContacts(env: Env, excludeId?: string | null) {
+  if (!env.CONTACT_DB) return;
+  try {
+    await ensureContactTable(env.CONTACT_DB);
+    const query = excludeId
+      ? `SELECT id, telegram_text AS message_text, attempts FROM contact_messages
+         WHERE status IN ('pending', 'failed') AND id <> ?
+         ORDER BY updated_at ASC LIMIT ?`
+      : `SELECT id, telegram_text AS message_text, attempts FROM contact_messages
+         WHERE status IN ('pending', 'failed')
+         ORDER BY updated_at ASC LIMIT ?`;
+    const stmt = env.CONTACT_DB.prepare(query);
+    const result = excludeId ? await stmt.bind(excludeId, RETRY_BATCH_SIZE).all<StoredContact>() : await stmt.bind(RETRY_BATCH_SIZE).all<StoredContact>();
+
+    for (const row of result.results || []) {
+      try {
+        await sendTelegram(env, row.message_text);
+        await markContact(env, row.id, 'sent');
+      } catch (error) {
+        await markContact(env, row.id, 'failed', error);
+      }
+    }
+  } catch (error) {
+    console.error('contact retry failed', (error as Error)?.message || error);
+  }
 }
 
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
@@ -154,14 +253,28 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     const turnstileToken = textValue(body['cf-turnstile-response'], 4096);
     if (!(await verifyTurnstile(env.TURNSTILE_SECRET_KEY, turnstileToken, ip))) return json(403, { ok: false, error: 'captcha_failed' });
 
-    const name = textValue(body.name, 120);
-    const email = textValue(body.email, 180);
-    const message = textValue(body.message, 1200);
-    if (!name || !message) return json(400, { ok: false, error: 'missing_required_fields' });
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json(400, { ok: false, error: 'invalid_email' });
+    const payload = contactPayload(body);
+    if (!payload.name || !payload.message) return json(400, { ok: false, error: 'missing_required_fields' });
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) return json(400, { ok: false, error: 'invalid_email' });
 
-    await sendTelegram(env, formatContactMessage({ ...body, name, email, message }, ip));
-    return json(200, { ok: true, message: '已收到，謝謝。我會盡快回覆。' });
+    const telegramText = formatContactMessage(payload, ip);
+    let storedId: string | null = null;
+    try {
+      storedId = await storeContact(env, payload, ip, telegramText);
+    } catch (error) {
+      console.error('contact storage failed', (error as Error)?.message || error);
+    }
+
+    try {
+      await sendTelegram(env, telegramText);
+      await markContact(env, storedId, 'sent');
+      await retryStoredContacts(env, storedId);
+      return json(200, { ok: true, message: '已收到，謝謝。我會盡快回覆。' });
+    } catch (error) {
+      await markContact(env, storedId, 'failed', error);
+      if (storedId) return json(200, { ok: true, message: '已收到，謝謝。我會盡快回覆。' });
+      throw error;
+    }
   } catch (error) {
     const status = (error as { status?: number })?.status || 500;
     const publicCode = (error as { publicCode?: string })?.publicCode || (status === 400 ? 'bad_request' : 'send_failed');
