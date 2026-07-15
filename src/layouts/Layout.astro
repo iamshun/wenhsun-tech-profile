@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import ViewCounter from '../components/ViewCounter.astro';
 import { site } from '../data/site';
 import { structuredData } from '../data/seo';
 const { title = site.title, description = site.description } = Astro.props;
@@ -35,5 +36,6 @@ const ogImage = new URL('/og.png', site.url).toString();
   <body>
     <div class="site-bg" aria-hidden="true"></div>
     <slot />
+    <ViewCounter />
   </body>
 </html>

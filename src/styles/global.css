@@ -459,6 +459,25 @@ body {
 .success-note { background: rgba(185,242,43,.24); border-color: rgba(31,157,85,.24); color: #215d34; }
 .error-note { color: #9f1239; }
 .linear-footer { color: #526846; background: rgba(255,255,255,.58); }
+.view-counter {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 80;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid rgba(44,125,66,.15);
+  border-radius: 999px;
+  background: rgba(255,255,255,.66);
+  color: #526846;
+  padding: 7px 10px;
+  font-size: 12px;
+  line-height: 1;
+  box-shadow: 0 12px 34px rgba(44,125,66,.14), inset 0 1px 0 rgba(255,255,255,.82);
+  backdrop-filter: blur(18px);
+}
+.view-counter__value { color: #173322; font-weight: 760; }
 
 .tennis-scoreboard {
   display: grid;
