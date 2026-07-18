@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+const homeHref = import.meta.env.BASE_URL;
 ---
 <BaseLayout title="Projects｜Andy Hsu" description="Andy Hsu的專案頁預留路由。">
   <main class="section-shell flex min-h-screen items-center justify-center section-y">
@@ -7,7 +8,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <p class="section-kicker">Reserved Route</p>
       <h1 class="section-title">/projects</h1>
       <p class="mt-4 text-slate-300">第二階段將補上更多可公開的專案類型與案例。</p>
-      <a class="btn-primary mt-8" href="/">回首頁</a>
+      <a class="btn-primary mt-8" href={homeHref}>回首頁</a>
     </section>
   </main>
 </BaseLayout>

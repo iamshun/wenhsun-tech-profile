@@ -3,7 +3,7 @@ export const site = {
   title: 'Andy Hsu｜Remote Mobile & Integration Engineer',
   englishTitle: 'Remote Mobile & Integration Engineer',
   description: '自 2010 年起專注於 iOS、Android、Flutter、舊專案維護、API 串接、SIP/VoIP、BLE 與 AI-assisted engineering workflow。',
-  url: 'https://andy.tothetenniscourt.com',
+  url: 'https://iamshun.github.io/wenhsun-tech-profile/',
   locale: 'zh_TW',
   nav: [
     { label: 'About', href: '#about' },

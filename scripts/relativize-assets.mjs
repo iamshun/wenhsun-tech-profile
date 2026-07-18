@@ -29,8 +29,11 @@ for (const file of files) {
   html = html
     .replaceAll('href="/_astro/', `href="${prefix}_astro/`)
     .replaceAll('src="/_astro/', `src="${prefix}_astro/`)
+    .replaceAll('src="/scripts/', `src="${prefix}scripts/`)
+    .replaceAll('href="/"', `href="${prefix}"`)
     .replaceAll('href="/og.svg"', `href="${prefix}og.svg"`)
-    .replaceAll('content="/og.svg"', `content="${prefix}og.svg"`);
+    .replaceAll('content="/og.svg"', `content="${prefix}og.svg"`)
+    .replaceAll('content="/og.png"', `content="${prefix}og.png"`);
   await writeFile(file, html);
   console.log(`relativized ${relative(root, file) || 'index.html'} -> ${prefix}`);
 }

@@ -7,7 +7,7 @@ Astro + TypeScript + Tailwind CSS 單頁式 landing page，定位為遠端兼職
 - Astro
 - TypeScript
 - Tailwind CSS
-- Cloudflare Pages（部署目標）
+- GitHub Pages（部署目標）
 
 ## 專案結構
 
@@ -19,7 +19,7 @@ src/
   pages/           # 首頁與預留頁面路由
   styles/          # Tailwind global styles
 functions/
-  api/             # Cloudflare Pages Functions mock endpoints
+  api/             # Cloudflare Pages Functions endpoints（GitHub Pages 不會執行）
 ```
 
 內容請優先修改 `src/data/*.ts`，避免文案散落在元件內。
@@ -40,22 +40,13 @@ npm run preview
 npx wrangler pages dev dist
 ```
 
-## Cloudflare Pages 部署
+## GitHub Pages 部署
 
-1. 在 GitHub 建立並推送此 repo。
-2. 到 Cloudflare Dashboard → Workers & Pages → Create application → Pages → Connect to Git。
-3. 選擇此 repository。
-4. Build settings：
-   - Framework preset: `Astro`
-   - Build command: `npm run build`
-   - Build output directory: `dist`
-   - Node.js version: `22`
-5. Environment variables（第二階段串接時才需要）：
-   - `OPENCLAW_CHAT_ENDPOINT`
-   - `OPENCLAW_CHAT_TOKEN`
-   - `TURNSTILE_SECRET_KEY`
-   - 其他聯絡表單通知服務 token
-6. `/api/chat` 與 `/api/contact` 位於 `functions/api/*`，目前為 mock endpoints；正式版請加入 server-side validation、rate limit、Turnstile 與安全邊界。
+1. 執行 `npm run build` 產生 `dist`。
+2. 將 `dist` 發佈到 `gh-pages` 分支。
+3. Repository Settings → Pages 的 Source 使用 `Deploy from a branch`，Branch 選 `gh-pages` / `/ (root)`。
+4. 預設公開網址：`https://iamshun.github.io/wenhsun-tech-profile/`。
+5. GitHub Pages 只提供靜態檔案，`functions/api/*` 不會執行；需要聯絡表單後端、瀏覽計數或 AI API 時，請另外接 Cloudflare Workers / Pages Functions 或其他 serverless endpoint。
 
 ## 安全注意事項
 
