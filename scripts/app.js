@@ -43,27 +43,19 @@ const success = document.querySelector('#contact-success');
 const errorNote = document.querySelector('#contact-error');
 const submitButton = document.querySelector('#contact-submit');
 
-const resetTurnstile = () => {
-  if (window.turnstile) window.turnstile.reset();
-};
-
 contactForm?.addEventListener('submit', async (event) => {
   event.preventDefault();
   success?.classList.add('hidden');
   errorNote?.classList.add('hidden');
   if (!contactForm || !submitButton) return;
 
-  const token = contactForm.querySelector('input[name="cf-turnstile-response"]')?.value || '';
-  if (!token) {
-    errorNote?.classList.remove('hidden');
-    return;
-  }
 
   submitButton.disabled = true;
   submitButton.textContent = '送出中…';
   const payload = Object.fromEntries(new FormData(contactForm).entries());
   try {
-    const response = await fetch('/api/contact', {
+    const endpoint = contactForm.dataset.endpoint || '/api/contact';
+    const response = await fetch(endpoint, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify(payload),
@@ -75,7 +67,6 @@ contactForm?.addEventListener('submit', async (event) => {
   } catch (error) {
     errorNote?.classList.remove('hidden');
   } finally {
-    resetTurnstile();
     submitButton.disabled = false;
     submitButton.textContent = '送出合作需求';
   }
