@@ -2,7 +2,7 @@
 import { hero, experienceSnapshot, solveCards, skillsByDomain, projectMap, contactHighlights } from '../data/profile';
 import { assistantQuestions, mockReplies } from '../data/chat';
 import { contactNeeds, cooperationTypes, remoteOptions } from '../data/contact';
-const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+const contactEndpoint = import.meta.env.PUBLIC_CONTACT_API_URL || 'https://wenhsun-tech-contact.u8810242.workers.dev';
 ---
 <div class="linear-page">
   <header class="linear-nav">
@@ -135,7 +135,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
         <p>目前開放全遠端、兼職、顧問式或階段性合作。若你需要 App 開發、Flutter 跨平台、API 串接、舊專案維護、Bot、自動化工具或系統整合支援，歡迎聯絡。</p>
         <div class="tag-row strong">{contactHighlights.map((item) => <span>{item}</span>)}</div>
       </div>
-      <form id="contact-form" class="panel-card contact-form">
+      <form id="contact-form" class="panel-card contact-form" data-endpoint={contactEndpoint}>
         <input class="field" name="name" aria-label="姓名或公司" placeholder="姓名 / 公司" required />
         <input class="field" type="email" name="email" aria-label="Email" placeholder="Email" required />
         <select class="field" name="need" aria-label="合作需求" required><option value="">合作需求</option>{contactNeeds.map((item) => <option>{item}</option>)}</select>
@@ -143,7 +143,6 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
         <select class="field full" name="remote" aria-label="是否可全遠端" required><option value="">是否可全遠端</option>{remoteOptions.map((item) => <option>{item}</option>)}</select>
         <textarea class="field full" name="message" rows="5" aria-label="訊息" placeholder="訊息" required></textarea>
         <input class="contact-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
-        <div id="turnstile-container" class="cf-turnstile full" data-sitekey={turnstileSiteKey || undefined} data-theme="light" aria-label="Cloudflare Turnstile security check"></div>
         <button id="contact-submit" class="button primary full" type="submit">送出合作需求</button>
         <p id="contact-success" class="success-note hidden">已收到，謝謝。我會盡快回覆。</p>
         <p id="contact-error" class="error-note hidden">送出失敗，請稍後再試或直接聯絡本人。</p>
