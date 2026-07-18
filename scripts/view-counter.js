@@ -9,7 +9,8 @@
     try {
       const countedKey = 'andy-profile-view-counted';
       const method = sessionStorage.getItem(countedKey) ? 'GET' : 'POST';
-      const response = await fetch('/api/view-count', {
+      const endpoint = root.dataset.endpoint || '/api/view-count';
+      const response = await fetch(endpoint, {
         method,
         headers: { accept: 'application/json' },
         cache: 'no-store',
