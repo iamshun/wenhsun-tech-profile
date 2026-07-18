@@ -1,0 +1,8 @@
+name = "wenhsun-tech-contact"
+main = "workers/contact-webhook.js"
+compatibility_date = "2026-07-18"
+workers_dev = true
+
+[[kv_namespaces]]
+binding = "VIEW_COUNTER"
+id = "8bc521592c5340ea93f3e5b95027c14c"

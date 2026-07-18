@@ -6,14 +6,19 @@ const ALLOWED_ORIGINS = new Set([
 
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_REQUESTS = 5;
+const VIEW_COUNT_KEY = 'andy-profile-views';
 const rateMap = new Map();
+
+function isAllowedOrigin(origin) {
+  return !origin || ALLOWED_ORIGINS.has(origin);
+}
 
 function corsHeaders(origin) {
   const allowOrigin = ALLOWED_ORIGINS.has(origin) ? origin : 'https://iamshun.github.io';
   return {
     'access-control-allow-origin': allowOrigin,
-    'access-control-allow-methods': 'POST, OPTIONS',
-    'access-control-allow-headers': 'content-type',
+    'access-control-allow-methods': 'GET, POST, OPTIONS',
+    'access-control-allow-headers': 'content-type, accept',
     'vary': 'Origin',
   };
 }
@@ -90,43 +95,61 @@ async function readJson(request) {
   }
 }
 
+async function handleViewCount(request, env, origin) {
+  if (request.method !== 'GET' && request.method !== 'POST') return json(405, { ok: false, error: 'method_not_allowed' }, origin);
+  if (!env.VIEW_COUNTER) return json(500, { ok: false, error: 'counter_not_configured' }, origin);
+
+  const current = Number((await env.VIEW_COUNTER.get(VIEW_COUNT_KEY)) || '0') || 0;
+  const count = request.method === 'POST' ? current + 1 : current;
+  if (request.method === 'POST') await env.VIEW_COUNTER.put(VIEW_COUNT_KEY, String(count));
+  return json(200, { ok: true, count }, origin);
+}
+
+async function handleContact(request, env, origin) {
+  if (request.method !== 'POST') return json(405, { ok: false, error: 'method_not_allowed' }, origin);
+  if (!env.DISCORD_WEBHOOK_URL) return json(500, { ok: false, error: 'webhook_not_configured' }, origin);
+
+  const ip = clientIp(request);
+  if (!checkRate(ip)) return json(429, { ok: false, error: 'rate_limited' }, origin);
+
+  try {
+    const payload = contactPayload(await readJson(request));
+    if (payload.website) return json(200, { ok: true }, origin);
+    if (!payload.name || !payload.message) return json(400, { ok: false, error: 'missing_required_fields' }, origin);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) return json(400, { ok: false, error: 'invalid_email' }, origin);
+
+    const response = await fetch(env.DISCORD_WEBHOOK_URL, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        username: 'Andy Profile Contact',
+        content: formatDiscordMessage(payload, ip).slice(0, 1900),
+        allowed_mentions: { parse: [] },
+      }),
+    });
+
+    if (!response.ok) {
+      console.error('Discord webhook failed', response.status, (await response.text().catch(() => '')).slice(0, 300));
+      return json(502, { ok: false, error: 'discord_send_failed' }, origin);
+    }
+
+    return json(200, { ok: true, message: '已收到，謝謝。我會盡快回覆。' }, origin);
+  } catch (error) {
+    const status = error && typeof error.status === 'number' ? error.status : 500;
+    console.error('contact worker error', error && error.message ? error.message : error);
+    return json(status, { ok: false, error: status === 400 ? 'bad_request' : 'send_failed' }, origin);
+  }
+}
+
 export default {
   async fetch(request, env) {
     const origin = request.headers.get('origin') || '';
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: corsHeaders(origin) });
-    if (request.method !== 'POST') return json(405, { ok: false, error: 'method_not_allowed' }, origin);
-    if (!ALLOWED_ORIGINS.has(origin)) return json(403, { ok: false, error: 'origin_not_allowed' }, origin);
-    if (!env.DISCORD_WEBHOOK_URL) return json(500, { ok: false, error: 'webhook_not_configured' }, origin);
+    if (!isAllowedOrigin(origin)) return json(403, { ok: false, error: 'origin_not_allowed' }, origin);
 
-    const ip = clientIp(request);
-    if (!checkRate(ip)) return json(429, { ok: false, error: 'rate_limited' }, origin);
-
-    try {
-      const payload = contactPayload(await readJson(request));
-      if (payload.website) return json(200, { ok: true }, origin);
-      if (!payload.name || !payload.message) return json(400, { ok: false, error: 'missing_required_fields' }, origin);
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) return json(400, { ok: false, error: 'invalid_email' }, origin);
-
-      const response = await fetch(env.DISCORD_WEBHOOK_URL, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({
-          username: 'Andy Profile Contact',
-          content: formatDiscordMessage(payload, ip).slice(0, 1900),
-          allowed_mentions: { parse: [] },
-        }),
-      });
-
-      if (!response.ok) {
-        console.error('Discord webhook failed', response.status, (await response.text().catch(() => '')).slice(0, 300));
-        return json(502, { ok: false, error: 'discord_send_failed' }, origin);
-      }
-
-      return json(200, { ok: true, message: '已收到，謝謝。我會盡快回覆。' }, origin);
-    } catch (error) {
-      const status = error && typeof error.status === 'number' ? error.status : 500;
-      console.error('contact worker error', error && error.message ? error.message : error);
-      return json(status, { ok: false, error: status === 400 ? 'bad_request' : 'send_failed' }, origin);
-    }
+    const path = new URL(request.url).pathname.replace(/\/+$/, '') || '/';
+    if (path === '/view-count') return handleViewCount(request, env, origin);
+    if (path === '/' || path === '/contact') return handleContact(request, env, origin);
+    return json(404, { ok: false, error: 'not_found' }, origin);
   },
 };

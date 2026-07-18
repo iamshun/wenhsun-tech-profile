@@ -1,4 +1,7 @@
-<div class="view-counter" data-view-counter hidden aria-live="polite">
+---
+const viewCountEndpoint = import.meta.env.PUBLIC_VIEW_COUNT_API_URL || 'https://wenhsun-tech-contact.u8810242.workers.dev/view-count';
+---
+<div class="view-counter" data-view-counter data-endpoint={viewCountEndpoint} hidden aria-live="polite">
   <span class="view-counter__label">Since 2026.7.15</span>
   <span class="view-counter__value" data-view-count>--</span>
 </div>
