@@ -1,4 +1,5 @@
 ---
+import GameShowcase from './GameShowcase.astro';
 import { hero, experienceSnapshot, solveCards, skillsByDomain, projectMap, contactHighlights } from '../data/profile';
 import { assistantQuestions, mockReplies } from '../data/chat';
 import { contactNeeds, cooperationTypes, remoteOptions } from '../data/contact';
@@ -10,6 +11,7 @@ const contactEndpoint = import.meta.env.PUBLIC_CONTACT_API_URL || 'https://wenhs
     <nav>
       <a href="#capabilities">Capabilities</a>
       <a href="#projects">Projects</a>
+      <a href="#games">Games</a>
       <a href="#ai-assistant">AI Assistant</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -24,6 +26,7 @@ const contactEndpoint = import.meta.env.PUBLIC_CONTACT_API_URL || 'https://wenhs
       <div class="hero-actions">
         <a href="#capabilities" class="button primary">查看技術經驗 🎾</a>
         <a href="#ai-assistant" class="button secondary">問 AI 助手</a>
+        <a href="#games" class="button secondary">我的遊戲</a>
       </div>
     </section>
 
@@ -115,6 +118,8 @@ const contactEndpoint = import.meta.env.PUBLIC_CONTACT_API_URL || 'https://wenhs
         </article>
       ))}
     </section>
+
+    <GameShowcase />
 
     <section id="ai-assistant" class="section-block ai-module">
       <div class="panel-card ai-copy">

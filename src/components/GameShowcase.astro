@@ -1,0 +1,43 @@
+---
+const iconBase = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/game-icons`;
+const games = [
+  { title: '疊樓', detail: '一鍵疊高，挑戰台北天際線', icon: 'tower-stack', url: 'https://iamshun.github.io/tower-stack-privacy/challenge.html' },
+  { title: '許爸的數獨', detail: '五種難度，離線慢慢解', icon: 'xuba-sudoku', url: 'https://iamshun.github.io/xubasudoku-privacy/challenge.html' },
+  { title: '森間小徑', detail: '旋轉小徑，連起整座森林', icon: 'woodland-ways', url: 'https://iamshun.github.io/woodland-ways-privacy/challenge.html' },
+  { title: '午夜電路', detail: '像素街機風的太空彈珠台', icon: 'midnight-circuit', url: 'https://iamshun.github.io/midnight-circuit-site/challenge.html' },
+];
+---
+<section id="games" class="section-block" aria-labelledby="games-heading">
+  <div class="section-heading">
+    <span>Indie Games · 17 App House</span>
+    <h2 id="games-heading">我的遊戲作品</h2>
+    <p>點選遊戲卡片，查看玩法介紹與下載連結。</p>
+  </div>
+  <ul class="game-grid">
+    {games.map((game) => (
+      <li>
+        <a class="game-card" href={game.url}>
+          <img src={`${iconBase}/${game.icon}.webp`} alt="" width="64" height="64" loading="lazy" decoding="async" />
+          <h3>{game.title}</h3>
+          <p>{game.detail}</p>
+          <span class="game-link" aria-hidden="true">介紹與下載 <span>↗</span></span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  #games { scroll-margin-top: 96px; }
+  .game-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; padding: 0; margin: 0; list-style: none; }
+  .game-grid li { min-width: 0; }
+  .game-card { display: flex; flex-direction: column; align-items: flex-start; height: 100%; padding: clamp(12px, 2vw, 20px); border: 1px solid #2c7d4238; border-radius: 19px; background: #ffffffb8; color: #173322; text-decoration: none; }
+  .game-card:hover { background: #faffee; border-color: #328249; }
+  .game-card:focus-visible { outline: 3px solid #1c7137; outline-offset: 3px; }
+  .game-card img { display: block; flex: none; border-radius: 15px; }
+  .game-card h3 { margin: 11px 0 2px; font-size: clamp(1.08rem, 2vw, 1.35rem); line-height: 1.25; }
+  .game-card p { margin: 0 0 12px; color: #315a3e; font-size: .9rem; line-height: 1.5; }
+  .game-link { margin-top: auto; color: #205d35; font-size: .83rem; font-weight: 730; }
+  .game-link span { margin-left: .16rem; }
+  @media (max-width: 760px) { .game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+</style>
